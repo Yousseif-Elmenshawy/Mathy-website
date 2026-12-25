@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5a4d">
+<title>حل المعادلات بالمصفوفة المعكوسة — الدرس 10-7 | Mathy</title>
+<meta name="description" content="الدرس 10-7: حل نظام معادلتين خطيتين بالمصفوفة المعكوسة — كتابة النظام على الصورة AX = C، وإيجاد X = A−1C، ومتى يكون للنظام حل وحيد ومتى لا يكون.">
+<meta name="author" content="Mathy">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://mathy.vercel.app/lesson-10-7.html">
+<link rel="alternate" hreflang="ar-EG" href="https://mathy.vercel.app/lesson-10-7.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathy">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حل المعادلات بالمصفوفة المعكوسة — الدرس 10-7 | Mathy">
+<meta property="og:description" content="الدرس 10-7: حل نظام معادلتين خطيتين بالمصفوفة المعكوسة">
+<meta property="og:url" content="https://mathy.vercel.app/lesson-10-7.html">
+<meta property="og:image" content="https://mathy.vercel.app/img/og-mathy.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="درس Mathy: حل المعادلات بالمصفوفة المعكوسة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حل المعادلات بالمصفوفة المعكوسة — الدرس 10-7 | Mathy">
+<meta name="twitter:description" content="الدرس 10-7: حل نظام معادلتين خطيتين بالمصفوفة المعكوسة">
+<meta name="twitter:image" content="https://mathy.vercel.app/img/og-mathy.png">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" href="fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"LearningResource","name":"حل المعادلات بالمصفوفة المعكوسة — الدرس 10-7","url":"https://mathy.vercel.app/lesson-10-7.html",
+  "description":"الدرس 10-7: حل نظام معادلتين خطيتين بالمصفوفة المعكوسة — كتابة النظام على الصورة AX = C، وإيجاد X = A−1C، ومتى يكون للنظام حل وحيد ومتى لا يكون.",
+  "inLanguage":"ar","learningResourceType":"درس","educationalLevel":"الصف الثالث الثانوي",
+  "teaches":["AX = C", "المصفوفة المعكوسة", "نظام له حل وحيد", "نظام بلا حل"],
+  "isPartOf":{"@type":"Course","name":"الوحدة 10 — الجبر ٢","provider":{"@type":"Organization","name":"Mathy","url":"https://mathy.vercel.app/"}}},
+ {"@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Mathy","item":"https://mathy.vercel.app/"},
+   {"@type":"ListItem","position":2,"name":"الوحدة 10 — الجبر ٢","item":"https://mathy.vercel.app/#syllabus"},
+   {"@type":"ListItem","position":3,"name":"الدرس 10-7 — حل المعادلات بالمصفوفة المعكوسة","item":"https://mathy.vercel.app/lesson-10-7.html"}]}
+]}
+</script>
+</head>
+<body data-lesson="10-7" data-steps="12">
+
+<header class="top">
+  <div class="top-in">
+    <a class="back" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      <span class="brandmark">Mathy</span><span class="sep">·</span><span class="hlabel">كل الدروس</span>
+    </a>
+    <div class="top-title">
+      <b>الوحدة 10 · الجبر ٢</b>
+      <span class="counter" id="counter">خطوة 1 من 10</span>
+    </div>
+    <button class="navbtn" id="navbtn" type="button" aria-expanded="false" aria-controls="sidenav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      <span>الدروس</span>
+    </button>
+  </div>
+  <div class="rail"><i id="railbar"></i></div>
+</header>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<main class="wrap">
+
+  <div class="lesson-head">
+    <span class="kicker">Unit 10 · Lesson 7</span>
+    <h1>حل المعادلات بالمصفوفة المعكوسة</h1>
+    <span class="en-title">Solving systems using the inverse matrix</span>
+  </div>
+
+  <div class="resume" id="resume" hidden>
+    <p id="resume-txt"></p>
+    <div class="resume-btns">
+      <button class="primary" id="resume-go" type="button">كمّل من هناك</button>
+      <button id="resume-new" type="button">ابدأ من الأول</button>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <aside class="sidenav" id="sidenav" aria-label="دروس الوحدة 10">
+      <div class="sn-top">
+        <span class="sn-kicker">الوحدة 10 · الجبر ٢</span>
+        <button class="sn-close" id="snclose" type="button" aria-label="اقفل قائمة الدروس">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <h2 class="sn-h">دروس الوحدة</h2>
+      <ol class="sn-list" id="snlist">
+      </ol>
+      <p class="sn-foot">النقطة الملوّنة هي الدرس اللي بتقراه. الدروس اللي عديت منها عليها نقطة رمادية.</p>
+    </aside>
+
+    <section class="card" aria-live="polite">
+      <div class="card-top">
+        <span class="stepno" id="stepno">1 / 10</span>
+        <span class="src" id="src">ص 47–49</span>
+      </div>
+      <div id="body"><!-- step content injected --></div>
+    </section>
+
+    <aside class="figure">
+      <svg id="fig" viewBox="0 0 560 380" role="img" aria-label="حل نظام معادلتين بالمصفوفة المعكوسة خطوة بخطوة">
+        <defs>
+          <marker id="arw10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1 L9 5 L0 9 z" fill="#4a473f"/>
+          </marker>
+        </defs>
+        <g id="stage"></g>
+      </svg>
+      <div class="fig-cap"><span id="figlbl">—</span><span id="figstep">—</span></div>
+    </aside>
+
+  </div>
+
+  <div class="controls">
+    <div class="btnrow">
+      <button class="btn ghost" id="prev" aria-label="الخطوة السابقة" title="الخطوة السابقة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <button class="btn primary" id="next">
+        <span>الخطوة اللي بعدها</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="btn ghost" id="play" aria-pressed="false" aria-label="تشغيل تلقائي" title="تشغيل تلقائي">
+        <svg id="playicon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+      </button>
+      <button class="btn ghost" id="replay" aria-label="إعادة من الأول" title="إعادة من الأول">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3.2 6.9"/><path d="M3 5v6h6"/></svg>
+      </button>
+    </div>
+    <div class="dots" id="dots" role="tablist" aria-label="خطوات الدرس"></div>
+  </div>
+
+</main>
+
+<nav class="nextlessons" aria-label="باقي المنهج">
+  <p>الدرس ده جزء من منهج الصف الثالث الثانوي — الوحدة 9 والوحدة 10.</p>
+  <a href="lesson-10-8.html">الدرس اللي بعده: مراجعة وامتحان الوحدة
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+  </a>
+</nav>
+
+<div class="foot">
+  <b>Mathy</b> — رياضيات الصف الثالث الثانوي، مدارس التكنولوجيا التطبيقية.<br>
+  الدرس بيغطي نفس موضوع كتاب <span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Mathematics, Student’s Guide, First Term 2023</span>، الوحدة 10 الدرس 7، ص 47–49. الشرح والصياغة من إعداد الموقع، والمصطلحات الرياضية زي ما هي في المنهج.
+  <noscript>الصفحة محتاجة JavaScript عشان الخطوات تتحرك. لو المتصفح قافل الـ JavaScript، هتقدر تقرا الشرح بس مش هتشوف الخطوات.</noscript>
+  <p class="credit"><span>© 2026 Mathy</span><span class="csep">·</span><span dir="ltr" lang="en">Created by <a href="https://portfolio-one-red-wwmbqrp7dg.vercel.app/" target="_blank" rel="noopener">Youssef Elshenawy</a></span></p>
+</div>
+
+<script src="data/lesson-10-7.js"></script>
+<script src="assets/draw.js"></script>
+<script src="assets/figures/10-7.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/lesson.js"></script>
+
+</body>
+</html>

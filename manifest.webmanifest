@@ -1,0 +1,18 @@
+{
+  "name": "Mathy — رياضيات تالتة ثانوي",
+  "short_name": "Mathy",
+  "description": "شرح متحرك لمنهج الرياضيات، الصف الثالث الثانوي — مدارس التكنولوجيا التطبيقية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f2e9",
+  "theme_color": "#0b5a4d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
