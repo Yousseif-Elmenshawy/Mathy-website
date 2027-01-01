@@ -37,12 +37,12 @@ vercel --prod
 
 ## أول حاجة تعملها بعد الرفع: تغيير اللينك
 
-الملفات فيها اللينك `https://mathy.vercel.app` في الـ canonical و og:url والـ structured data و `sitemap.xml` و `robots.txt`.
+الملفات فيها اللينك `https://mathy-website.vercel.app` في الـ canonical و og:url والـ structured data و `sitemap.xml` و `robots.txt`.
 بعد ما تعرف اللينك الحقيقي، غيّره مرة واحدة بأمر واحد من روت المشروع:
 
 ```bash
-# مثال: لو اللينك بقى https://mathy.vercel.app
-grep -rl "mathy.vercel.app" . | xargs sed -i 's|https://mathy.vercel.app|https://YOUR-DOMAIN|g'
+# مثال: لو اللينك بقى https://mathy-website.vercel.app
+grep -rl "mathy-website.vercel.app" . | xargs sed -i 's|https://mathy-website.vercel.app|https://YOUR-DOMAIN|g'
 ```
 
 الملفات اللي فيها اللينك: `index.html`، `lesson-9-6.html`، `sitemap.xml`، `robots.txt`.
@@ -147,8 +147,8 @@ assets/site.css             التصميم كله
 
 - كل نص إنجليزي جوه حاوية عربية لازم `dir="ltr" lang="en"`، وكل مقطع رياضي جوه جملة عربية بيتعزل تلقائيًا في `assets/lesson.js` (`isoAr`).
 - القايمة الجانبية بتتبني من `assets/nav.js`، فمفيش نسخة مكررة منها في الصفحات.
-- الدومين لسه placeholder (`https://mathy.vercel.app`) في الـ canonical والـ Open Graph والـ sitemap:
+- الدومين لسه placeholder (`https://mathy-website.vercel.app`) في الـ canonical والـ Open Graph والـ sitemap:
 
 ```
-grep -rl 'https://mathy.vercel.app' . | xargs sed -i 's|https://mathy.vercel.app|https://YOUR-URL|g'
+grep -rl 'https://mathy-website.vercel.app' . | xargs sed -i 's|https://mathy-website.vercel.app|https://YOUR-URL|g'
 ```
