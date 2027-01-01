@@ -1,845 +1,2719 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b5a4d">
-<title>Mathy — رياضيات الصف الثالث الثانوي بشرح متحرك خطوة بخطوة</title>
-<meta name="description" content="Mathy بيشرح رياضيات الصف الثالث الثانوي (مدارس التكنولوجيا التطبيقية) بشرح متحرك: كل خطوة في حل المسألة بتنزل مع شرحها وسببها، والمنحنى بيترسم معاها. ابدأ بدرس رسم منحنى الدالة التكعيبية — 16 خطوة، ويشتغل من غير نت.">
-<meta name="author" content="Mathy">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://mathy.vercel.app/">
-<link rel="alternate" hreflang="ar-EG" href="https://mathy.vercel.app/">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b5a4d" />
+    <title>Mathy — رياضيات الصف الثالث الثانوي بشرح متحرك خطوة بخطوة</title>
+    <meta
+      name="description"
+      content="Mathy بيشرح رياضيات الصف الثالث الثانوي (مدارس التكنولوجيا التطبيقية) بشرح متحرك: كل خطوة في حل المسألة بتنزل مع شرحها وسببها، والمنحنى بيترسم معاها. ابدأ بدرس رسم منحنى الدالة التكعيبية — 16 خطوة، ويشتغل من غير نت."
+    />
+    <meta name="author" content="Mathy" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://mathy.vercel.app/" />
+    <link rel="alternate" hreflang="ar-EG" href="https://mathy.vercel.app/" />
 
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Mathy">
-<meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="Mathy — المسألة بتتحل قدام عينك، خطوة بخطوة">
-<meta property="og:description" content="شرح متحرك لرياضيات الصف الثالث الثانوي: كل خطوة بتنزل مع سببها، والمنحنى بيترسم معاها. الوحدة 9 والوحدة 10 كاملين.">
-<meta property="og:url" content="https://mathy.vercel.app/">
-<meta property="og:image" content="https://mathy.vercel.app/img/og-mathy.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mathy — شرح متحرك لرياضيات الصف الثالث الثانوي">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mathy — المسألة بتتحل قدام عينك، خطوة بخطوة">
-<meta name="twitter:description" content="شرح متحرك لرياضيات الصف الثالث الثانوي، خطوة بخطوة، مع تلميح لكل خطوة.">
-<meta name="twitter:image" content="https://mathy.vercel.app/img/og-mathy.png">
+    <meta property="og:type" content="website" />
+    ء
+    <meta property="og:site_name" content="Mathy" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta
+      property="og:title"
+      content="Mathy — المسألة بتتحل قدام عينك، خطوة بخطوة"
+    />
+    <meta
+      property="og:description"
+      content="شرح متحرك لرياضيات الصف الثالث الثانوي: كل خطوة بتنزل مع سببها، والمنحنى بيترسم معاها. الوحدة 9 والوحدة 10 كاملين."
+    />
+    <meta property="og:url" content="https://mathy.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://mathy.vercel.app/img/og-mathy.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Mathy — شرح متحرك لرياضيات الصف الثالث الثانوي"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Mathy — المسألة بتتحل قدام عينك، خطوة بخطوة"
+    />
+    <meta
+      name="twitter:description"
+      content="شرح متحرك لرياضيات الصف الثالث الثانوي، خطوة بخطوة، مع تلميح لكل خطوة."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mathy.vercel.app/img/og-mathy.png"
+    />
 
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="preload" href="fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-:root{
-  --paper:#f5f2e9;
-  --paper-2:#efeade;
-  --card:#fffdf8;
-  --card-2:#faf7ee;
-  --ink:#1a1a18;
-  --ink-soft:#57544c;
-  --ink-faint:#8b877c;
-  --rule:#e3ded1;
-  --rule-2:#d3cdbd;
-  --accent:#0b5a4d;
-  --accent-2:#0f7264;
-  --gold:#c9962f;
-  --gold-ink:#8a6a17;
-  --max:#a83a2a;
-  --min:#1d6280;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
-  --sans:"Plex AR","IBM Plex Sans Arabic","SF Arabic","Geeza Pro","Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
-  --shadow:0 22px 48px -34px rgba(26,26,24,.5);
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.72;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-img{max-width:100%}
-button{font-family:inherit;font-size:inherit;color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1,h2,h3{letter-spacing:-.015em;line-height:1.22;margin:0}
-.m{font-family:var(--serif);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;inset-inline-start:-9999px;top:0;background:var(--card);padding:10px 14px;z-index:100}
-.skip:focus{inset-inline-start:12px;top:8px}
-
-/* ---------- nav ---------- */
-.nav{position:sticky;top:0;z-index:40;background:rgba(245,242,233,.9);border-bottom:1px solid var(--rule);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.nav-in{max-width:1080px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:18px;min-height:58px}
-.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;flex:none}
-.brand svg{width:30px;height:30px;flex:none}
-.brand b{font-family:var(--serif);font-style:italic;font-size:21px;font-weight:600;letter-spacing:-.01em;direction:ltr;unicode-bidi:isolate}
-.brand i{font-style:normal;font-size:11.5px;color:var(--ink-faint);border-inline-start:1px solid var(--rule-2);padding-inline-start:9px;line-height:1.3}
-.navlinks{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
-.navlinks a{text-decoration:none;font-size:14px;color:var(--ink-soft);padding:8px 11px;border-radius:8px;transition:background .15s,color .15s}
-.navlinks a:hover{background:var(--card);color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border-radius:11px;
-  text-decoration:none;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;
-  transition:background .16s,border-color .16s,transform .07s,box-shadow .16s}
-.btn:active{transform:translateY(1px)}
-.btn.primary{background:var(--accent);color:#fffdf8;box-shadow:0 10px 22px -16px rgba(11,90,77,.9)}
-.btn.primary:hover{background:var(--accent-2)}
-.btn.ghost{background:var(--card);border-color:var(--rule-2);color:var(--ink)}
-.btn.ghost:hover{border-color:#bdb6a3;background:#fff}
-.btn svg{width:16px;height:16px;flex:none}
-.nav .btn{min-height:40px;font-size:13.5px;padding:0 15px}
-@media (max-width:760px){.navlinks a:not(.btn){display:none}.nav .btn{min-height:38px}}
-@media (max-width:430px){.brand i{display:none}.hero .cta .btn{flex:1 1 100%}}
-
-/* ---------- hero ---------- */
-.hero{position:relative;padding:44px 0 30px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(to right,rgba(26,26,24,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(26,26,24,.045) 1px,transparent 1px);
-  background-size:34px 34px;
-  mask-image:radial-gradient(ellipse 75% 62% at 62% 8%,#000 25%,transparent 78%);
-  -webkit-mask-image:radial-gradient(ellipse 75% 62% at 62% 8%,#000 25%,transparent 78%)}
-.hero-in{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(29px,4.1vw,46px);font-weight:650;margin:14px 0 0;text-wrap:balance;max-width:19ch}
-.hero h1 em{font-style:normal;white-space:nowrap;padding:0 3px;
-  background:linear-gradient(transparent 64%,rgba(201,150,47,.3) 64%,rgba(201,150,47,.3) 94%,transparent 94%)}
-.hero p.lede{font-size:17.5px;line-height:1.8;color:var(--ink-soft);margin:18px 0 0;max-width:46ch}
-.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.hero .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:13px;color:var(--ink-faint)}
-.hero .facts span{display:inline-flex;align-items:center;gap:6px}
-.hero .facts svg{width:13px;height:13px;color:var(--accent)}
-
-/* demo card */
-.demo{background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
-.demo-bar{display:flex;align-items:center;gap:6px;padding:10px 13px;border-bottom:1px solid var(--rule);background:var(--card-2)}
-.demo-bar i{width:8px;height:8px;border-radius:50%;background:#dcd6c6;flex:none}
-.demo-bar span{margin-inline-start:auto;font-size:11px;color:var(--ink-faint);font-family:ui-monospace,"SF Mono",Menlo,monospace;direction:ltr}
-.demo-body{padding:12px 12px 4px}
-#demo{display:block;width:100%;height:auto}
-.demo-foot{display:flex;align-items:center;gap:10px;padding:10px 13px 13px;border-top:1px solid var(--rule);margin-top:6px}
-.demo-cap{font-size:13.5px;color:var(--ink-soft);line-height:1.5;min-height:2.9em;flex:1}
-.demo-cap b{color:var(--ink);font-weight:600}
-.demo-btn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border-radius:9px;
-  border:1px solid var(--rule-2);background:var(--card);font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
-.demo-btn:hover{background:#fff;border-color:#bdb6a3}
-.demo-btn svg{width:13px;height:13px}
-.demo-note{font-size:11px;color:var(--ink-faint);padding:0 13px 12px;margin:0}
-@keyframes stepDown{from{opacity:0;transform:translate3d(0,-12px,0)}to{opacity:1;transform:none}}
-.demo-cap.arrive{animation:stepDown .42s cubic-bezier(.19,.72,.28,1) both}
-#demo .g{opacity:0;transition:opacity .38s ease}
-#demo .g.on{opacity:1}
-#demo .pt{transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:transform .42s cubic-bezier(.34,1.5,.64,1),opacity .3s}
-#demo .g.on .pt{transform:scale(1)}
-#curve-demo{transition:stroke-dashoffset 1.15s cubic-bezier(.3,.55,.3,1)}
-@media (max-width:900px){.hero-in{grid-template-columns:1fr;gap:26px}.hero{padding-top:26px}.hero p.lede{max-width:none}}
-
-/* ---------- strip ---------- */
-.strip{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--card-2)}
-.strip-in{max-width:1080px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.strip .it{display:flex;gap:10px;align-items:flex-start}
-.strip .it svg{width:18px;height:18px;color:var(--accent);flex:none;margin-top:3px}
-.strip .it b{display:block;font-size:14px;font-weight:600;line-height:1.35}
-.strip .it span{display:block;font-size:12.5px;color:var(--ink-faint);line-height:1.5;margin-top:2px}
-@media (max-width:820px){.strip-in{grid-template-columns:1fr 1fr;gap:14px}}
-@media (max-width:430px){.strip-in{grid-template-columns:1fr}}
-
-/* ---------- sections ---------- */
-section[id]{scroll-margin-top:76px}
-section.blk{padding:64px 0}
-section.blk.tight{padding:48px 0}
-.sec-head{max-width:62ch}
-.sec-head h2{font-size:clamp(23px,3.2vw,33px);font-weight:650;margin:9px 0 0}
-.sec-head p{color:var(--ink-soft);margin:12px 0 0;font-size:16.5px;line-height:1.8}
-.rule{height:1px;background:var(--rule);margin:0}
-
-/* showcase */
-.showcase{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:26px;align-items:end;margin-top:30px}
-.frame{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
-.frame .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--rule);background:var(--card-2)}
-.frame .bar i{width:8px;height:8px;border-radius:50%;background:#dcd6c6;flex:none}
-.frame .bar span{margin-inline-start:8px;font-size:11px;color:var(--ink-faint);font-family:ui-monospace,"SF Mono",Menlo,monospace;direction:ltr}
-.frame img{display:block;width:100%;height:auto}
-.phone{background:var(--card);border:1px solid var(--rule-2);border-radius:26px;padding:7px;box-shadow:var(--shadow);position:relative}
-.phone img{display:block;width:100%;height:auto;border-radius:20px}
-.showcase figcaption{grid-column:1/-1;font-size:12.5px;color:var(--ink-faint);margin-top:2px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-@media (max-width:820px){.showcase{grid-template-columns:1fr;gap:18px}.phone{width:210px;justify-self:center}}
-
-/* how it works */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.card2{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px 20px 22px;position:relative}
-.card2 .n{font-family:var(--serif);font-size:13px;color:var(--gold-ink);letter-spacing:.08em;font-variant-numeric:tabular-nums}
-.card2 h3{font-size:17px;font-weight:650;margin:8px 0 7px}
-.card2 p{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink-soft)}
-.card2 svg.ic{width:20px;height:20px;color:var(--accent);margin-bottom:10px;display:block}
-@media (max-width:820px){.cards{grid-template-columns:1fr}}
-
-/* engine */
-.engine{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;margin-top:26px}
-.chain{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px}
-.chain .row{display:flex;align-items:center;gap:12px;padding:11px 13px;background:var(--card-2);border:1px solid var(--rule);border-radius:10px}
-.chain .row .lbl{font-size:11.5px;color:var(--ink-faint);white-space:nowrap;min-width:74px}
-.chain .row .val{font-family:var(--serif);font-size:18px;direction:ltr;margin-inline-start:auto;letter-spacing:.01em}
-.chain .arrow{align-self:center;color:var(--rule-2)}
-.chain .arrow svg{width:14px;height:14px;display:block}
-.chain .out{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.chain .out span{font-size:11.5px;color:var(--ink-soft);background:var(--card-2);border:1px dashed var(--rule-2);border-radius:7px;padding:4px 9px}
-@media (max-width:820px){.engine{grid-template-columns:1fr;gap:22px}}
-
-/* syllabus */
-.units{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
-.unit h3{font-size:14px;font-weight:600;display:flex;align-items:baseline;gap:9px;margin:0 0 10px}
-.unit h3 .en{font-family:var(--serif);font-style:italic;font-size:12.5px;color:var(--ink-faint);direction:ltr}
-.unit ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.unit li{border-bottom:1px solid var(--rule)}
-.unit .r{display:flex;align-items:center;gap:11px;padding:11px 2px;font-size:14.5px;text-decoration:none}
-.unit .r .idx{font-size:11.5px;color:var(--ink-faint);font-variant-numeric:tabular-nums;width:30px;flex:none;direction:ltr}
-.unit .r .t{flex:1;min-width:0;line-height:1.45}
-.unit li.live .r{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 12px;margin:5px 0}
-.unit li.live .t{font-weight:600}
-.unit li.live .r:hover .t{color:var(--accent)}
-.unit .soon .t{color:var(--ink-faint)}
-.prog{display:block;font-size:11px;color:var(--accent);margin-top:3px;font-weight:500}
-.prog[hidden]{display:none}
-.tag{display:inline-block;font-size:10px;font-weight:600;color:#fffdf8;background:var(--accent);border-radius:4px;padding:1px 6px;margin-inline-start:7px;vertical-align:2px}
-.go{font-size:11.5px;color:var(--ink-faint);white-space:nowrap}
-.unit li.live .go{color:var(--accent);font-weight:600}
-@media (max-width:820px){.units{grid-template-columns:1fr;gap:30px}}
-
-/* faq */
-.faq{margin-top:24px;border-top:1px solid var(--rule)}
-.faq details{border-bottom:1px solid var(--rule)}
-.faq summary{cursor:pointer;padding:16px 2px;font-size:16px;font-weight:600;list-style:none;display:flex;align-items:center;gap:12px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary .pm{margin-inline-start:auto;width:18px;height:18px;color:var(--ink-faint);flex:none;transition:transform .25s}
-.faq details[open] summary .pm{transform:rotate(45deg);color:var(--accent)}
-.faq .a{padding:0 2px 18px;color:var(--ink-soft);font-size:15px;line-height:1.8;max-width:70ch}
-.faq .a p{margin:0}
-
-/* support */
-.support-sec{padding:0 0 56px}
-.support-in{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:26px 26px 24px;position:relative;overflow:hidden}
-.support-in::before{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
-  background:radial-gradient(circle,rgba(201,150,47,.13),transparent 68%)}
-.support-in h2{font-size:19px;font-weight:650;margin:0 0 7px}
-.support-in p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.75;max-width:56ch}
-.pay{display:flex;align-items:center;gap:9px;margin-top:16px;flex-wrap:wrap;position:relative}
-.pay code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14px;direction:ltr;unicode-bidi:isolate;
-  background:var(--card-2);border:1px solid var(--rule);border-radius:9px;padding:9px 13px;flex:1;min-width:200px;white-space:nowrap;overflow-x:auto}
-.copy{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border:1px solid var(--rule-2);
-  background:var(--card);border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.copy:hover{background:#fff;border-color:#bdb6a3}
-.copy.done{border-color:var(--accent);color:var(--accent)}
-.copy svg{width:14px;height:14px}
-.paynote{font-size:12px;color:var(--ink-faint);margin-top:10px}
-
-
-/* support CTA + modal */
-.support-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px;position:relative}
-.support-note{font-size:12.5px;color:var(--ink-faint)}
-.btn.donate{background:var(--accent);border-color:var(--accent);color:#fffdf8;box-shadow:0 12px 26px -18px rgba(11,90,77,.95)}
-.btn.donate:hover{background:var(--accent-2);border-color:var(--accent-2)}
-.btn.donate svg{width:17px;height:17px}
-dialog.modal{border:0;padding:0;background:transparent;width:100%;max-width:100%;height:100%;max-height:100%;overflow:auto}
-dialog.modal::backdrop{background:rgba(26,26,24,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-dialog.modal[open]{display:grid;place-items:center;position:fixed;inset:0}
-.modal-in{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:18px;
-  padding:26px 24px 22px;box-shadow:0 34px 80px -44px rgba(26,26,24,.95);
-  width:min(92vw,430px);margin:auto;animation:pop .34s cubic-bezier(.2,.9,.3,1.04) both}
-@keyframes pop{from{opacity:0;transform:translate3d(0,14px,0) scale(.975)}to{opacity:1;transform:none}}
-.modal-x{position:absolute;top:11px;inset-inline-end:11px;width:40px;height:40px;display:grid;place-items:center;
-  border:1px solid var(--rule);border-radius:10px;background:var(--card);cursor:pointer;transition:background .15s}
-.modal-x:hover{background:var(--card-2)}
-.modal-x svg{width:15px;height:15px}
-.modal-in h2{font-size:20px;margin:8px 0 0}
-.modal-in > p{font-size:14px;color:var(--ink-soft);margin:10px 0 0;line-height:1.7}
-.payname{display:flex;align-items:center;gap:10px;margin-top:16px;background:var(--card-2);
-  border:1px solid var(--rule);border-radius:11px;padding:11px 14px}
-.payname .plab{font-size:11px;color:var(--ink-faint);letter-spacing:.06em}
-.payname b{font-size:16px;font-weight:600;margin-inline-start:auto;letter-spacing:.01em}
-.modal-in .pay{margin-top:10px}
-.modal-in .paynote{margin-top:12px}
-body.modal-open{overflow:hidden}
-
-
-.ic-check{display:none}
-.copy.done .ic-copy{display:none}
-.copy.done .ic-check{display:inline-block}
-.thanks{margin-top:12px;background:#f1f7f4;border:1px solid #cfe3da;border-radius:11px;padding:11px 14px;animation:stepDown .34s cubic-bezier(.19,.72,.28,1) both}
-.thanks[hidden]{display:none}
-.thanks b{display:block;font-size:14.5px;color:var(--accent);font-weight:650}
-.thanks p{margin:4px 0 0;font-size:13px;line-height:1.7;color:var(--ink-soft)}
-.manual{margin-top:10px;font-size:12.5px;line-height:1.7;color:var(--gold-ink);background:#fbf5e4;border:1px solid #ecdfbe;border-radius:9px;padding:8px 11px}
-.manual[hidden]{display:none}
-code.selectable{user-select:text;-webkit-user-select:text;cursor:text;background:#fbf5e4;border-color:#ecdfbe}
-
-/* footer credit */
-.credit{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin:0;font-size:12px;color:var(--ink-faint)}
-.credit .csep{color:var(--rule-2)}
-.credit a{color:var(--accent);text-decoration:none;font-weight:600;border-bottom:1px solid rgba(11,90,77,.32);padding-bottom:1px;transition:border-color .15s,color .15s}
-.credit a:hover{color:var(--accent-2);border-bottom-color:currentColor}
-footer .fin{padding-bottom:14px}
-footer .creditrow{max-width:1080px;margin:0 auto;padding:14px 20px 0;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
-
-/* landing motion */
-@keyframes riseIn{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
-.hero .eyebrow,.hero h1,.hero p.lede,.hero .cta,.hero .facts{animation:riseIn .66s cubic-bezier(.19,.72,.28,1) both}
-.hero .eyebrow{animation-delay:.06s}
-.hero h1{animation-delay:.14s}
-.hero p.lede{animation-delay:.23s}
-.hero .cta{animation-delay:.32s}
-.hero .facts{animation-delay:.41s}
-.hero .demo{animation:riseIn .8s cubic-bezier(.19,.72,.28,1) both;animation-delay:.19s}
-.hero h1 em{background-size:0% 100%;background-repeat:no-repeat;animation:mark .9s cubic-bezier(.22,.7,.3,1) .55s both}
-@keyframes mark{from{background-size:0% 100%}to{background-size:100% 100%}}
-.js .reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .62s cubic-bezier(.19,.72,.28,1),transform .62s cubic-bezier(.19,.72,.28,1);transition-delay:calc(var(--i,0) * 68ms)}
-.js .reveal.in{opacity:1;transform:none}
-.js .frame.reveal,.js .phone.reveal{transform:translate3d(0,22px,0) scale(.985)}
-.js .frame.reveal.in,.js .phone.reveal.in{transform:none}
-@media (prefers-reduced-motion:reduce){.js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}}
-
-/* footer */
-footer{border-top:1px solid var(--rule);padding:26px 0 40px;font-size:12.5px;color:var(--ink-faint);line-height:1.8}
-footer .fin{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
-footer a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule-2)}
-footer a:hover{color:var(--ink)}
-footer b{color:var(--ink-soft);font-weight:600}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<script>document.documentElement.classList.add("js");</script>
-</head>
-<body>
-<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-
-<header class="nav">
-  <div class="nav-in">
-    <a class="brand" href="index.html" aria-label="Mathy — الرئيسية">
-      <svg viewBox="0 0 34 34" fill="none" aria-hidden="true">
-        <rect x="1" y="1" width="32" height="32" rx="9" fill="#0b5a4d"/>
-        <path d="M6 25c4 0 5-12 9-12s4 9 7 9 3-6 6-6" stroke="#f5f2e9" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="15" cy="13" r="2.2" fill="#e0b34a"/>
-      </svg>
-      <b>Mathy</b>
-      <i>رياضيات · تالتة ثانوي</i>
-    </a>
-    <nav class="navlinks" aria-label="أقسام الصفحة">
-      <a href="#lesson">الدرس</a>
-      <a href="#how">إزاي بيشتغل</a>
-      <a href="#syllabus">المنهج</a>
-      <a href="#faq">أسئلة</a>
-      <a class="btn primary" href="lesson-9-6.html">
-        افتح الدرس
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-      </a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div>
-        <span class="eyebrow">مدارس التكنولوجيا التطبيقية · الصف الثالث الثانوي</span>
-        <h1>المسألة بتتحل <em>قدام عينك</em>، خطوة بخطوة.</h1>
-        <p class="lede">كل ضغطة على «الخطوة اللي بعدها» بتنزّل الخطوة الجديدة مع شرحها وسببها، والرسم بيتغيّر في نفس اللحظة. المنهج زي ما هو، بس الحركة بتخليك تشوف منين كل رقم جاي.</p>
-        <div class="cta">
-          <a class="btn primary" href="lesson-9-6.html">
-            افتح درس رسم المنحنى
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-          </a>
-          <a class="btn ghost" href="#how">شوف إزاي بيشتغل</a>
-        </div>
-        <div class="facts">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h13"/></svg>16 خطوة</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>يشتغل من غير نت</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.7V16h5.6v-.5c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3z"/></svg>تلميح لكل خطوة</span>
-        </div>
-      </div>
-
-      <div class="demo" aria-label="معاينة مصغّرة للدرس">
-        <div class="demo-bar">
-          <i></i><i></i><i></i>
-          <span>mathy.vercel.app/lesson-9-6</span>
-        </div>
-        <div class="demo-body">
-          <svg id="demo" viewBox="0 0 420 330" role="img" aria-label="منحنى الدالة f(x) = x³ − 3x² + 4 مع النقاط الحرجة ونقطة الانعطاف">
-            <g stroke="#e8e3d5" stroke-width="1" shape-rendering="crispEdges">
-              <line x1="145" y1="22" x2="145" y2="288"/><line x1="222.9" y1="22" x2="222.9" y2="288"/><line x1="300.8" y1="22" x2="300.8" y2="288"/>
-              <line x1="36" y1="58.9" x2="402" y2="58.9"/><line x1="36" y1="132.8" x2="402" y2="132.8"/><line x1="36" y1="206.7" x2="402" y2="206.7"/><line x1="36" y1="280.7" x2="402" y2="280.7"/>
-            </g>
-            <g stroke="#4a473f" stroke-width="1.3">
-              <line x1="36" y1="206.7" x2="404" y2="206.7"/>
-              <line x1="145" y1="290" x2="145" y2="20"/>
-            </g>
-            <g fill="#8b877c" font-family="Plex AR,Tahoma,sans-serif" font-size="11" text-anchor="middle">
-              <text x="222.9" y="222">1</text><text x="300.8" y="222">2</text><text x="379" y="222">3</text>
-              <text x="130" y="222">0</text>
-            </g>
-            <g fill="#8b877c" font-family="Plex AR,Tahoma,sans-serif" font-size="11" text-anchor="end">
-              <text x="138" y="62">4</text><text x="138" y="136">2</text><text x="138" y="210.7">0</text>
-            </g>
-            <path id="curve-demo" d="M49.3 295.0 L51.0 285.7 L52.6 276.6 L54.3 267.8 L56.0 259.2 L57.6 250.8 L59.3 242.6 L61.0 234.6 L62.6 226.8 L64.3 219.3 L65.9 211.9 L67.6 204.8 L69.3 197.8 L70.9 191.1 L72.6 184.5 L74.3 178.2 L75.9 172.0 L77.6 166.0 L79.3 160.3 L80.9 154.7 L82.6 149.2 L84.2 144.0 L85.9 139.0 L87.6 134.1 L89.2 129.4 L90.9 124.9 L92.6 120.5 L94.2 116.4 L95.9 112.3 L97.6 108.5 L99.2 104.8 L100.9 101.3 L102.5 97.9 L104.2 94.7 L105.9 91.6 L107.5 88.7 L109.2 86.0 L110.9 83.4 L112.5 80.9 L114.2 78.6 L115.9 76.4 L117.5 74.4 L119.2 72.5 L120.8 70.7 L122.5 69.1 L124.2 67.6 L125.8 66.2 L127.5 65.0 L129.2 63.9 L130.8 62.9 L132.5 62.0 L134.2 61.2 L135.8 60.6 L137.5 60.0 L139.1 59.6 L140.8 59.3 L142.5 59.1 L144.1 59.0 L145.8 59.0 L147.5 59.1 L149.1 59.2 L150.8 59.5 L152.5 59.9 L154.1 60.4 L155.8 61.0 L157.4 61.6 L159.1 62.4 L160.8 63.2 L162.4 64.1 L164.1 65.1 L165.8 66.1 L167.4 67.2 L169.1 68.4 L170.8 69.7 L172.4 71.1 L174.1 72.5 L175.7 73.9 L177.4 75.5 L179.1 77.0 L180.7 78.7 L182.4 80.4 L184.1 82.1 L185.7 84.0 L187.4 85.8 L189.1 87.7 L190.7 89.6 L192.4 91.6 L194.0 93.7 L195.7 95.7 L197.4 97.8 L199.0 99.9 L200.7 102.1 L202.4 104.3 L204.0 106.5 L205.7 108.7 L207.4 111.0 L209.0 113.3 L210.7 115.6 L212.3 117.9 L214.0 120.2 L215.7 122.6 L217.3 124.9 L219.0 127.3 L220.7 129.7 L222.3 132.0 L224.0 134.4 L225.7 136.8 L227.3 139.1 L229.0 141.5 L230.6 143.8 L232.3 146.2 L234.0 148.5 L235.6 150.8 L237.3 153.1 L239.0 155.4 L240.6 157.6 L242.3 159.9 L244.0 162.1 L245.6 164.3 L247.3 166.4 L248.9 168.5 L250.6 170.6 L252.3 172.7 L253.9 174.7 L255.6 176.6 L257.3 178.6 L258.9 180.5 L260.6 182.3 L262.3 184.1 L263.9 185.8 L265.6 187.5 L267.2 189.1 L268.9 190.7 L270.6 192.2 L272.2 193.7 L273.9 195.0 L275.6 196.4 L277.2 197.6 L278.9 198.8 L280.6 199.9 L282.2 200.9 L283.9 201.9 L285.5 202.8 L287.2 203.6 L288.9 204.3 L290.5 204.9 L292.2 205.4 L293.9 205.9 L295.5 206.2 L297.2 206.5 L298.9 206.7 L300.5 206.7 L302.2 206.7 L303.8 206.5 L305.5 206.3 L307.2 206.0 L308.8 205.5 L310.5 204.9 L312.2 204.2 L313.8 203.4 L315.5 202.5 L317.2 201.5 L318.8 200.3 L320.5 199.0 L322.1 197.6 L323.8 196.1 L325.5 194.4 L327.1 192.6 L328.8 190.6 L330.5 188.6 L332.1 186.3 L333.8 184.0 L335.5 181.5 L337.1 178.8 L338.8 176.0 L340.4 173.1 L342.1 170.0 L343.8 166.7 L345.4 163.3 L347.1 159.7 L348.8 156.0 L350.4 152.1 L352.1 148.0 L353.8 143.8 L355.4 139.4 L357.1 134.8 L358.7 130.0 L360.4 125.1 L362.1 120.0 L363.7 114.7 L365.4 109.2 L367.1 103.6 L368.7 97.7 L370.4 91.7 L372.1 85.5 L373.7 79.1 L375.4 72.5 L377.0 65.7 L378.7 58.6 L380.4 51.4 L382.0 44.0 L383.7 36.4 L385.4 28.6 L387.0 20.5 L388.7 12.2" fill="none" stroke="#0b5a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <g class="g" data-g="crit">
-              <g class="pt" transform-origin="145 58.9"><circle cx="145" cy="58.9" r="5.4" fill="#a83a2a" stroke="#fffdf8" stroke-width="2.4"/></g>
-              <g class="pt" transform-origin="300.8 206.7"><circle cx="300.8" cy="206.7" r="5.4" fill="#1d6280" stroke="#fffdf8" stroke-width="2.4"/></g>
-              <g class="pt" transform-origin="222.9 132.8"><circle cx="222.9" cy="132.8" r="4.6" fill="#fffdf8" stroke="#8a6a17" stroke-width="2.4"/></g>
-            </g>
-            <g class="g" data-g="type" font-family="Plex AR,Tahoma,sans-serif" font-size="11.5" font-weight="600">
-              <text x="152" y="48" fill="#a83a2a" text-anchor="start">عظمى</text>
-              <text x="293" y="232" fill="#1d6280" text-anchor="end">صغرى</text>
-            </g>
-            <g class="g" data-g="infl" font-family="Plex AR,Tahoma,sans-serif" font-size="11.5" font-weight="600">
-              <text x="233" y="128" fill="#8a6a17" text-anchor="start">انعطاف</text>
-            </g>
-          </svg>
-        </div>
-        <div class="demo-foot">
-          <div class="demo-cap" id="demo-cap">المشتقة الأولى بصفر بتدينا النقطتين الحرجتين، وبس.</div>
-          <button class="demo-btn" id="demo-next" type="button">
-            <span>الخطوة اللي بعدها</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-          </button>
-        </div>
-        <p class="demo-note">معاينة مصغّرة للحركة — الدرس الكامل فيه الرسم والجداول والشرح.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="strip">
-    <div class="strip-in" data-stagger>
-      <div class="it">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h13"/></svg>
-        <div><b>السبب قبل الخطوة</b><span>كل خطوة بتقول ليه بنعملها وإيه اللي بيترتب عليها</span></div>
-      </div>
-      <div class="it">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M4 16c4 0 4-9 8-9s4 6 8 6"/></svg>
-        <div><b>الرسم محسوب</b><span>من الدالة نفسها، مش مرسوم بالإيد</span></div>
-      </div>
-      <div class="it">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>
-        <div><b>أوفلاين</b><span>بعد أول زيارة بيفتح من غير نت</span></div>
-      </div>
-      <div class="it">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>
-        <div><b>الموبايل الأول</b><span>الدرس متظبّط على شاشة صغيرة</span></div>
-      </div>
-    </div>
-  </div>
-
-  <section class="blk" id="lesson">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">من جوّه الدرس</span>
-        <h2>ده الدرس نفسه، مش صورة منه.</h2>
-        <p>الصورتين دول من الصفحة وهي شغالة: على الكمبيوتر وعلى الموبايل. نفس الصفحة اللي هتفتحها، مفيش نسخة تانية أسهل.</p>
-      </div>
-      <div class="showcase">
-        <figure class="frame reveal" style="margin:0">
-          <div class="bar"><i></i><i></i><i></i><span>mathy.vercel.app/lesson-9-6</span></div>
-          <img src="img/lesson-desktop.webp" width="1400" height="875" alt="درس رسم المنحنى على الكمبيوتر: الرسم على الشمال والشرح على اليمين، مع النقاط الحرجة ونقطة الانعطاف على المنحنى" loading="lazy" decoding="async">
-        </figure>
-        <figure class="phone reveal" style="margin:0">
-          <img src="img/lesson-phone.webp" width="585" height="1170" alt="نفس الدرس على الموبايل: الرسم فوق والشرح تحته وأزرار الخطوات" loading="lazy" decoding="async">
-        </figure>
-        <figcaption>
-          <span>مثال 1 — رسم منحنى <span class="m">f(x) = x³ − 3x² + 4</span></span>
-          <span>16 خطوة · جدولا إشارة · تلميح لكل خطوة</span>
-        </figcaption>
-      </div>
-    </div>
-  </section>
-
-  <div class="rule"></div>
-
-  <section class="blk" id="how">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">إزاي بيشتغل</span>
-        <h2>تلات حاجات بتفرق عن أي شرح مكتوب.</h2>
-        <p>مش فيديو تقعد تتفرج عليه، ومش حل جاهز تنقله. الصفحة بتمشي معاك في الحل.</p>
-      </div>
-      <div class="cards" data-stagger>
-        <div class="card2">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h11"/><path d="M4 18h7"/></svg>
-          <div class="n">01</div>
-          <h3>تقرا الخطوة وسببها</h3>
-          <p>سطر إنجليزي بصياغة واضحة، وتحته العربي، وبعده السبب: ليه بنعمل كده، وإيه اللي هيترتب عليه في الرسم.</p>
-        </div>
-        <div class="card2">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M4 16c4 0 4-9 8-9s4 6 8 6"/><circle cx="12" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg>
-          <div class="n">02</div>
-          <h3>تشوف الرسم بيتغيّر معاها</h3>
-          <p>النقطة والمماس والخط المتقطع بيظهروا في نفس لحظة الخطوة اللي بتتكلم عنهم، مش قبلها ولا بعدها.</p>
-        </div>
-        <div class="card2">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg>
-          <div class="n">03</div>
-          <h3>ترجع لأي خطوة في أي وقت</h3>
-          <p>كل خطوة حالة كاملة، فترجع من النقط اللي تحت أو من الكيبورد، من غير ما تعيد الحل من الأول.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="blk tight" id="engine">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">المحرك</span>
-        <h2>الرسم مش مرسوم بالإيد.</h2>
-        <p>المحرك بياخد الأربع أرقام بتوع الدالة ويحسب منهم كل حاجة: المشتقتين، النقاط الحرجة، القيم العظمى والصغرى، نقطة الانعطاف، وجداول الإشارة. المنحنى والنقط طالعين من الحساب ده، فمفيش رقم على الشاشة يتناقض مع الرسم.</p>
-      </div>
-      <div class="engine reveal">
-        <div class="chain" aria-label="سلسلة الحساب">
-          <div class="row"><span class="lbl">الدالة</span><span class="val">f(x) = x³ − 3x² + 4</span></div>
-          <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></div>
-          <div class="row"><span class="lbl">المشتقة</span><span class="val">f′(x) = 3x² − 6x</span></div>
-          <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></div>
-          <div class="row"><span class="lbl">المشتقة التانية</span><span class="val">f″(x) = 6x − 6</span></div>
-          <div class="out">
-            <span>نقطتان حرجتان</span><span>عظمى محلية</span><span>صغرى محلية</span><span>نقطة انعطاف</span><span>جدولا إشارة</span>
-          </div>
-        </div>
-        <figure class="frame" style="margin:0">
-          <div class="bar"><i></i><i></i><i></i><span>جدولا الإشارة</span></div>
-          <img src="img/lesson-tables.webp" width="1200" height="750" alt="خطوة الجداول في الدرس: جدول التزايد والتناقص وجدول التقعر، محسوبين من إشارة المشتقتين" loading="lazy" decoding="async">
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <div class="rule"></div>
-
-  <section class="blk" id="syllabus">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">المنهج</span>
-        <h2>الوحدة 9 والوحدة 10 — الترم الأول.</h2>
-        <p>الوحدتين 9 و10 كاملين: ستاشر درس بشرح متحرك، من المشتقات لحد المصفوفات. كل درس مبني على أمثلة الكتاب.</p>
-      </div>
-      <div class="units" data-stagger>
-        <div class="unit">
-          <h3>الوحدة 9 <span class="en">Differentiation</span></h3>
-          <ol>
-            <li class="live"><a class="r" href="lesson-9-1.html"><span class="idx">9-1</span><span class="t">المشتقات العليا وقواعد الاشتقاق<span class="tag">جاهز</span><span class="prog" data-prog="9-1" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-9-2.html"><span class="idx">9-2</span><span class="t">النقاط الحرجة<span class="tag">جاهز</span><span class="prog" data-prog="9-2" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-9-3.html"><span class="idx">9-3</span><span class="t">القيم العظمى والصغرى المحلية وجدول إشارة المشتقة<span class="tag">جاهز</span><span class="prog" data-prog="9-3" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-9-4.html"><span class="idx">9-4</span><span class="t">القيم المطلقة على فترة مغلقة<span class="tag">جاهز</span><span class="prog" data-prog="9-4" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-9-5.html"><span class="idx">9-5</span><span class="t">التقعر ونقاط الانعطاف<span class="tag">جاهز</span><span class="prog" data-prog="9-5" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-9-6.html"><span class="idx">9-6</span><span class="t">رسم منحنى الدالة<span class="tag">جاهز</span><span class="prog" data-prog="9-6" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-9-7.html"><span class="idx">9-7</span><span class="t">تطبيقات على العظمى والصغرى<span class="tag">جاهز</span><span class="prog" data-prog="9-7" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-9-8.html"><span class="idx">9-8</span><span class="t">مراجعة وامتحان الوحدة<span class="tag">جاهز</span><span class="prog" data-prog="9-8" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-          </ol>
-        </div>
-        <div class="unit">
-          <h3>الوحدة 10 <span class="en">Algebra 2</span></h3>
-          <ol>
-            <li class="live"><a class="r" href="lesson-10-1.html"><span class="idx">10-1</span><span class="t">التباديل<span class="tag">جاهز</span><span class="prog" data-prog="10-1" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-10-2.html"><span class="idx">10-2</span><span class="t">التوافيق<span class="tag">جاهز</span><span class="prog" data-prog="10-2" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-10-3.html"><span class="idx">10-3</span><span class="t">نظرية ذات الحدين والحد العام<span class="tag">جاهز</span><span class="prog" data-prog="10-3" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-10-4.html"><span class="idx">10-4</span><span class="t">المحددات<span class="tag">جاهز</span><span class="prog" data-prog="10-4" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-10-5.html"><span class="idx">10-5</span><span class="t">المصفوفات وعملياتها<span class="tag">جاهز</span><span class="prog" data-prog="10-5" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-10-6.html"><span class="idx">10-6</span><span class="t">المصفوفة المعكوسة<span class="tag">جاهز</span><span class="prog" data-prog="10-6" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-10-7.html"><span class="idx">10-7</span><span class="t">حل المعادلات بالمصفوفة المعكوسة<span class="tag">جاهز</span><span class="prog" data-prog="10-7" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-            <li class="live"><a class="r" href="lesson-10-8.html"><span class="idx">10-8</span><span class="t">مراجعة وامتحان الوحدة<span class="tag">جاهز</span><span class="prog" data-prog="10-8" hidden></span></span><span class="go">افتح الدرس ›</span></a></li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="blk tight" id="faq">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">أسئلة</span>
-        <h2>أسئلة بتتكرر.</h2>
-      </div>
-      <div class="faq reveal">
-        <details>
-          <summary>الموقع محتاج إنترنت؟<svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary>
-          <div class="a"><p>أول زيارة بتحمّل الدرس، وبعد كده بيفتح من غير نت. الصفحة كلها خفيفة عشان تفتح على شبكة ضعيفة.</p></div>
-        </details>
-        <details>
-          <summary>الشرح من الكتاب ولا مكتوب مخصوص؟<svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary>
-          <div class="a"><p>الموضوع والخطوات والمصطلحات زي المنهج بالظبط، عشان تقابل نفس الأسماء في الامتحان. الصياغة والشرح مكتوبين مخصوص للموقع، والأرقام والمثال زي ما هم في الكتاب.</p></div>
-        </details>
-        <details>
-          <summary>فيه مساعد ذكاء اصطناعي يجاوبني؟<svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary>
-          <div class="a"><p>لأ، وده مقصود. مساعد الـ AI في الرياضة بيغلط في الحل، والطالب مش هيلاحظ الغلط بسهولة. بدل كده كل خطوة فيها زرار تلميح يشرح الفكرة من غير ما يقول الإجابة اللي جاية.</p></div>
-        </details>
-        <details>
-          <summary>الموقع مجاني؟<svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary>
-          <div class="a"><p>أيوه، كل الدروس مجانية. فيه خانة دعم اختيارية في آخر الصفحة الرئيسية لو حبيت تساهم في استمراره.</p></div>
-        </details>
-        <details>
-          <summary>بشتغل على أي متصفح؟<svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary>
-          <div class="a"><p>أي متصفح حديث على الموبايل أو الكمبيوتر. الخطوات محتاجة JavaScript عشان تتحرك، من غيرها بتقرا الشرح بس.</p></div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="support-sec" id="support">
-    <div class="wrap">
-      <div class="support-in reveal">
-        <h2>لو الموقع ساعدك</h2>
-        <p>الموقع مجاني ومفتوح لكل الطلبة. لو حابب تدعم استمراره وتطوير الدروس الباقية، اضغط الزرار — هتلاقي اسمي وعنوان إنستاباي، وتقدر تنسخ العنوان بضغطة.</p>
-        <div class="support-cta">
-          <button class="btn donate" id="donate-open" type="button" aria-haspopup="dialog">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.35-7-9a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 4.65-7 9-7 9z"/></svg>
-            ادعم الموقع
-          </button>
-          <span class="support-note">الدعم اختياري تماماً، ومش بيقفل أي درس.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<dialog class="modal" id="donate" aria-labelledby="donate-h" aria-describedby="donate-p">
-  <div class="modal-in">
-    <button class="modal-x" id="donate-x" type="button" aria-label="اقفل النافذة">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
-    </button>
-    <span class="eyebrow">دعم اختياري</span>
-    <h2 id="donate-h">ادعم Mathy على إنستاباي</h2>
-    <p id="donate-p">ابعت أي مبلغ تحبه على العنوان اللي تحت. الاسم اللي هيظهرلك على إنستاباي هو:</p>
-    <div class="payname"><span class="plab">الاسم</span><b>Youssef Elshenawy</b></div>
-    <div class="pay">
-      <code id="payaddr">ysheno@instapay</code>
-      <button class="copy" id="copyaddr" type="button" aria-describedby="thanks">
-        <svg class="ic ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
-        <svg class="ic ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
-        <span>نسخ العنوان</span>
-      </button>
-    </div>
-    <div class="thanks" id="thanks" hidden role="status">
-      <b>شكراً إنك بتساند الموقع.</b>
-      <p>التحويل بيروح على إنستاباي على طول بعد ما تحوّل من تطبيق البنك أو المحفظة، ومش محتاج أي خطوة تانية من هنا.</p>
-    </div>
-    <p class="manual" id="manual" hidden>النسخ التلقائي مش شغال في المتصفح ده. اختار العنوان من فوق وانسخه بنفسك — هو مظلّل جاهز.</p>
-    <p class="paynote">الدعم اختياري تماماً، ومش بيقفل أي درس.</p>
-  </div>
-</dialog>
-
-<footer>
-  <div class="wrap fin">
-    <div>
-      <b>Mathy</b> — رياضيات الصف الثالث الثانوي، مدارس التكنولوجيا التطبيقية.<br>
-      الموضوع متوافق مع كتاب <span dir="ltr" style="unicode-bidi:isolate">Mathematics, Student’s Guide, First Term 2023</span>، الوحدة 9 والوحدة 10. الصياغة والشرح من إعداد الموقع.
-    </div>
-    <div style="text-align:end">
-      <a href="lesson-9-6.html">درس رسم المنحنى</a><br>
-      <a href="#main">فوق</a>
-    </div>
-  </div>
-  <div class="creditrow">
-    <p class="credit"><span>© 2026 Mathy</span><span class="csep">·</span><span>كل الحقوق محفوظة</span></p>
-    <p class="credit"><span dir="ltr" lang="en">Created by <a href="https://portfolio-one-red-wwmbqrp7dg.vercel.app/" target="_blank" rel="noopener">Youssef Elshenawy</a></span></p>
-  </div>
-</footer>
-
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://mathy.vercel.app/#org","name":"Mathy","url":"https://mathy.vercel.app/","description":"شرح متحرك لرياضيات الصف الثالث الثانوي في مدارس التكنولوجيا التطبيقية."},
- {"@type":"WebSite","@id":"https://mathy.vercel.app/#site","url":"https://mathy.vercel.app/","name":"Mathy","inLanguage":"ar","publisher":{"@id":"https://mathy.vercel.app/#org"}},
- {"@type":"Course","name":"رياضيات — الصف الثالث الثانوي، مدارس التكنولوجيا التطبيقية","description":"منهج الرياضيات للصف الثالث الثانوي بشرح متحرك: كل خطوة في الحل بتنزل مع سببها والرسم بيتغيّر معاها.","inLanguage":"ar","provider":{"@id":"https://mathy.vercel.app/#org"},"isAccessibleForFree":true,
-  "hasPart":[{"@type":"LearningResource","name":"الدرس 9-6: رسم منحنى الدالة التكعيبية","url":"https://mathy.vercel.app/lesson-9-6.html","learningResourceType":"شرح تفاعلي متحرك"}]},
- {"@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"الموقع محتاج إنترنت؟","acceptedAnswer":{"@type":"Answer","text":"أول زيارة بتحمّل الدرس، وبعد كده بيفتح من غير نت."}},
-   {"@type":"Question","name":"الشرح من الكتاب ولا مكتوب مخصوص؟","acceptedAnswer":{"@type":"Answer","text":"الموضوع والخطوات والمصطلحات زي المنهج، والصياغة والشرح مكتوبين مخصوص للموقع."}},
-   {"@type":"Question","name":"فيه مساعد ذكاء اصطناعي يجاوبني؟","acceptedAnswer":{"@type":"Answer","text":"لأ. بدل المساعد الآلي كل خطوة فيها تلميح يشرح الفكرة من غير ما يقول الإجابة اللي جاية."}},
-   {"@type":"Question","name":"الموقع مجاني؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، كل الدروس مجانية، وفيه خانة دعم اختيارية."}}]}
-]}
-</script>
-
-<script>
-(function(){
-  "use strict";
-  /* --- mini preview of the step motion --- */
-  var demo = document.getElementById("demo");
-  var cap = document.getElementById("demo-cap");
-  var nextBtn = document.getElementById("demo-next");
-  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  var STEPS = [
-    { g:[],        t:"عندنا دالة تكعيبية، ولسه معندناش أي فكرة عن شكل منحناها." },
-    { g:["crit"],  t:"المشتقة الأولى بصفر بتدينا النقطتين الحرجتين، وبس." },
-    { g:["crit","type"], t:"المشتقة التانية بتقول <b>أنهي نقطة عظمى وأنهي صغرى</b>." },
-    { g:["crit","type","infl"], t:"ولما إشارتها تتغير، بيبقى فيه <b>نقطة انعطاف</b> بينهم." },
-    { g:["crit","type","infl","curve"], t:"وبعد كده المنحنى بيترسم من الدالة نفسها، والنقط بتقع عليه بالظبط." }
-  ];
-  var k = 0, timer = null;
-  var curveEl = document.getElementById("curve-demo");
-  var CLEN = curveEl ? curveEl.getTotalLength() : 0;
-  if (curveEl){ curveEl.style.strokeDasharray = CLEN; curveEl.style.strokeDashoffset = CLEN; }
-
-  function paint(i, animate){
-    k = i;
-    var want = STEPS[i].g;
-    ["crit","type","infl"].forEach(function(name){
-      var els = demo.querySelectorAll('[data-g="'+name+'"]');
-      for (var n=0; n<els.length; n++) els[n].classList.toggle("on", want.indexOf(name) > -1);
-    });
-    if (curveEl) curveEl.style.strokeDashoffset = (want.indexOf("curve") > -1) ? 0 : CLEN;
-    cap.innerHTML = STEPS[i].t;
-    if (animate && !REDUCED){
-      cap.classList.remove("arrive");
-      void cap.offsetWidth;
-      cap.classList.add("arrive");
-    }
-  }
-  function schedule(){
-    var hold = (k === STEPS.length - 1) ? 4600 : 2500;
-    timer = setTimeout(function(){
-      if (k === STEPS.length - 1){ paint(1, true); } else { paint(k + 1, true); }
-      schedule();
-    }, hold);
-  }
-  function stop(){ if (timer){ clearTimeout(timer); timer = null; } }
-
-  nextBtn.addEventListener("click", function(){
-    stop();
-    paint((k + 1) % STEPS.length, true);
-  });
-  paint(1, false);
-  if (!REDUCED){ schedule(); }
-
-  /* --- where the student stopped (silently skipped if storage is blocked) --- */
-  (function progressHint(){
-    try {
-      var raw = window.localStorage.getItem("mathy.v1.progress");
-      if (!raw) return;
-      var o = JSON.parse(raw);
-      if (!o || !o.lessons) return;
-      var els = document.querySelectorAll("[data-prog]");
-      for (var i = 0; i < els.length; i++){
-        var r = o.lessons[els[i].getAttribute("data-prog")];
-        if (!r || !r.step) continue;
-        els[i].textContent = r.done ? "خلصت الدرس ده" : "واقف عند خطوة " + r.step + " من " + (r.steps || 16);
-        els[i].hidden = false;
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link
+      rel="preload"
+      href="fonts/plex-arabic-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      :root {
+        --paper: #f5f2e9;
+        --paper-2: #efeade;
+        --card: #fffdf8;
+        --card-2: #faf7ee;
+        --ink: #1a1a18;
+        --ink-soft: #57544c;
+        --ink-faint: #8b877c;
+        --rule: #e3ded1;
+        --rule-2: #d3cdbd;
+        --accent: #0b5a4d;
+        --accent-2: #0f7264;
+        --gold: #c9962f;
+        --gold-ink: #8a6a17;
+        --max: #a83a2a;
+        --min: #1d6280;
+        --serif:
+          "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+          Georgia, "Times New Roman", serif;
+        --sans:
+          "Plex AR", "IBM Plex Sans Arabic", "SF Arabic", "Geeza Pro",
+          "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, Arial,
+          sans-serif;
+        --shadow: 0 22px 48px -34px rgba(26, 26, 24, 0.5);
       }
-    } catch(e){}
-  })();
-
-  /* --- donation modal ---
-     Native <dialog>: focus goes in, focus comes back, Esc closes for free.
-     Backdrop click and the close button do the same thing. */
-  var INSTAPAY = "ysheno@instapay";
-  var dlg = document.getElementById("donate");
-  var dlgOpen = document.getElementById("donate-open");
-  var dlgClose = document.getElementById("donate-x");
-  var code = document.getElementById("payaddr");
-  var btn = document.getElementById("copyaddr");
-  var lastFocus = null;
-
-  var thanks = document.getElementById("thanks");
-  var manual = document.getElementById("manual");
-
-  function label(){ return btn.querySelector("span"); }
-  function setCopied(){
-    btn.classList.add("done");
-    label().textContent = "تم النسخ";
-    if (thanks) thanks.hidden = false;
-    if (manual) manual.hidden = true;
-    if (code) code.classList.remove("selectable");
-  }
-  function setManual(){
-    btn.classList.remove("done");
-    label().textContent = "نسخ العنوان";
-    if (thanks) thanks.hidden = true;
-    if (manual) manual.hidden = false;
-    if (code){
-      code.classList.add("selectable");
-      try{
-        var r = document.createRange(); r.selectNodeContents(code);
-        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      }catch(e){}
-    }
-  }
-  function resetCopy(){
-    btn.classList.remove("done");
-    label().textContent = "نسخ العنوان";
-    if (thanks) thanks.hidden = true;
-    if (manual) manual.hidden = true;
-    if (code) code.classList.remove("selectable");
-  }
-  function fallback(){
-    try{
-      var r = document.createRange(); r.selectNodeContents(code);
-      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      var done = document.execCommand && document.execCommand("copy");
-      if (done) setCopied(); else setManual();
-    }catch(e){ setManual(); }
-  }
-  btn.addEventListener("click", function(){
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(INSTAPAY).then(setCopied, fallback);
-    } else { fallback(); }
-  });
-
-  function openDonate(){
-    if (!dlg || typeof dlg.showModal !== "function") return;
-    lastFocus = document.activeElement;
-    resetCopy();
-    dlg.showModal();
-    document.body.classList.add("modal-open");
-    setTimeout(function(){ btn.focus({ preventScroll:true }); }, 30);
-  }
-  function closeDonate(){
-    if (!dlg || !dlg.open) return;
-    dlg.close();
-  }
-  if (dlgOpen) dlgOpen.addEventListener("click", openDonate);
-  if (dlgClose) dlgClose.addEventListener("click", closeDonate);
-  if (dlg){
-    /* a click that lands on the dialog itself (not its card) is the backdrop */
-    dlg.addEventListener("click", function(e){
-      if (e.target === dlg) closeDonate();
-    });
-    /* Esc fires cancel -> close; focus returns to the button either way */
-    dlg.addEventListener("close", function(){
-      document.body.classList.remove("modal-open");
-      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
-    });
-  }
-
-  /* --- motion on scroll (one observer, no libraries) --- */
-  (function reveals(){
-    var items = [];
-    var staggers = document.querySelectorAll("[data-stagger]");
-    for (var s = 0; s < staggers.length; s++){
-      var kids = staggers[s].children;
-      for (var c = 0; c < kids.length; c++){
-        kids[c].classList.add("reveal");
-        kids[c].style.setProperty("--i", String(Math.min(c, 6)));
-        items.push(kids[c]);
+      * {
+        box-sizing: border-box;
       }
-    }
-    var plain = document.querySelectorAll(".reveal");
-    for (var p = 0; p < plain.length; p++) if (items.indexOf(plain[p]) === -1) items.push(plain[p]);
-    if (REDUCED || !("IntersectionObserver" in window)){
-      for (var i = 0; i < items.length; i++) items[i].classList.add("in");
-      return;
-    }
-    var io = new IntersectionObserver(function(entries){
-      for (var n = 0; n < entries.length; n++){
-        if (entries[n].isIntersecting){
-          entries[n].target.classList.add("in");
-          io.unobserve(entries[n].target);
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
         }
       }
-    }, { rootMargin:"0px 0px -10% 0px", threshold:0.08 });
-    for (var j = 0; j < items.length; j++) io.observe(items[j]);
-  })();
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 17px;
+        line-height: 1.72;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+      }
+      button {
+        font-family: inherit;
+        font-size: inherit;
+        color: inherit;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      h1,
+      h2,
+      h3 {
+        letter-spacing: -0.015em;
+        line-height: 1.22;
+        margin: 0;
+      }
+      .m {
+        font-family: var(--serif);
+        direction: ltr;
+        unicode-bidi: isolate;
+        white-space: nowrap;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .skip {
+        position: absolute;
+        inset-inline-start: -9999px;
+        top: 0;
+        background: var(--card);
+        padding: 10px 14px;
+        z-index: 100;
+      }
+      .skip:focus {
+        inset-inline-start: 12px;
+        top: 8px;
+      }
 
-  /* --- offline shell --- */
-  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0){
-    window.addEventListener("load", function(){
-      navigator.serviceWorker.register("sw.js").catch(function(){});
-    });
-  }
-})();
-</script>
-</body>
+      /* ---------- nav ---------- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(245, 242, 233, 0.9);
+        border-bottom: 1px solid var(--rule);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .nav-in {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 9px 20px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        min-height: 58px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        flex: none;
+      }
+      .brand svg {
+        width: 30px;
+        height: 30px;
+        flex: none;
+      }
+      .brand b {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+      .brand i {
+        font-style: normal;
+        font-size: 11.5px;
+        color: var(--ink-faint);
+        border-inline-start: 1px solid var(--rule-2);
+        padding-inline-start: 9px;
+        line-height: 1.3;
+      }
+      .navlinks {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-inline-start: auto;
+      }
+      .navlinks a {
+        text-decoration: none;
+        font-size: 14px;
+        color: var(--ink-soft);
+        padding: 8px 11px;
+        border-radius: 8px;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .navlinks a:hover {
+        background: var(--card);
+        color: var(--ink);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 48px;
+        padding: 0 20px;
+        border-radius: 11px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition:
+          background 0.16s,
+          border-color 0.16s,
+          transform 0.07s,
+          box-shadow 0.16s;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn.primary {
+        background: var(--accent);
+        color: #fffdf8;
+        box-shadow: 0 10px 22px -16px rgba(11, 90, 77, 0.9);
+      }
+      .btn.primary:hover {
+        background: var(--accent-2);
+      }
+      .btn.ghost {
+        background: var(--card);
+        border-color: var(--rule-2);
+        color: var(--ink);
+      }
+      .btn.ghost:hover {
+        border-color: #bdb6a3;
+        background: #fff;
+      }
+      .btn svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+      }
+      .nav .btn {
+        min-height: 40px;
+        font-size: 13.5px;
+        padding: 0 15px;
+      }
+      @media (max-width: 760px) {
+        .navlinks a:not(.btn) {
+          display: none;
+        }
+        .nav .btn {
+          min-height: 38px;
+        }
+      }
+      @media (max-width: 430px) {
+        .brand i {
+          display: none;
+        }
+        .hero .cta .btn {
+          flex: 1 1 100%;
+        }
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        position: relative;
+        padding: 44px 0 30px;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(26, 26, 24, 0.045) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(26, 26, 24, 0.045) 1px,
+            transparent 1px
+          );
+        background-size: 34px 34px;
+        mask-image: radial-gradient(
+          ellipse 75% 62% at 62% 8%,
+          #000 25%,
+          transparent 78%
+        );
+        -webkit-mask-image: radial-gradient(
+          ellipse 75% 62% at 62% 8%,
+          #000 25%,
+          transparent 78%
+        );
+      }
+      .hero-in {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(29px, 4.1vw, 46px);
+        font-weight: 650;
+        margin: 14px 0 0;
+        text-wrap: balance;
+        max-width: 19ch;
+      }
+      .hero h1 em {
+        font-style: normal;
+        white-space: nowrap;
+        padding: 0 3px;
+        background: linear-gradient(
+          transparent 64%,
+          rgba(201, 150, 47, 0.3) 64%,
+          rgba(201, 150, 47, 0.3) 94%,
+          transparent 94%
+        );
+      }
+      .hero p.lede {
+        font-size: 17.5px;
+        line-height: 1.8;
+        color: var(--ink-soft);
+        margin: 18px 0 0;
+        max-width: 46ch;
+      }
+      .hero .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 26px;
+      }
+      .hero .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        margin-top: 22px;
+        font-size: 13px;
+        color: var(--ink-faint);
+      }
+      .hero .facts span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .hero .facts svg {
+        width: 13px;
+        height: 13px;
+        color: var(--accent);
+      }
+
+      /* demo card */
+      .demo {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .demo-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 13px;
+        border-bottom: 1px solid var(--rule);
+        background: var(--card-2);
+      }
+      .demo-bar i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #dcd6c6;
+        flex: none;
+      }
+      .demo-bar span {
+        margin-inline-start: auto;
+        font-size: 11px;
+        color: var(--ink-faint);
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        direction: ltr;
+      }
+      .demo-body {
+        padding: 12px 12px 4px;
+      }
+      #demo {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .demo-foot {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 13px 13px;
+        border-top: 1px solid var(--rule);
+        margin-top: 6px;
+      }
+      .demo-cap {
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        line-height: 1.5;
+        min-height: 2.9em;
+        flex: 1;
+      }
+      .demo-cap b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .demo-btn {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 38px;
+        padding: 0 13px;
+        border-radius: 9px;
+        border: 1px solid var(--rule-2);
+        background: var(--card);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+      }
+      .demo-btn:hover {
+        background: #fff;
+        border-color: #bdb6a3;
+      }
+      .demo-btn svg {
+        width: 13px;
+        height: 13px;
+      }
+      .demo-note {
+        font-size: 11px;
+        color: var(--ink-faint);
+        padding: 0 13px 12px;
+        margin: 0;
+      }
+      @keyframes stepDown {
+        from {
+          opacity: 0;
+          transform: translate3d(0, -12px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .demo-cap.arrive {
+        animation: stepDown 0.42s cubic-bezier(0.19, 0.72, 0.28, 1) both;
+      }
+      #demo .g {
+        opacity: 0;
+        transition: opacity 0.38s ease;
+      }
+      #demo .g.on {
+        opacity: 1;
+      }
+      #demo .pt {
+        transform-box: fill-box;
+        transform-origin: center;
+        transform: scale(0.4);
+        transition:
+          transform 0.42s cubic-bezier(0.34, 1.5, 0.64, 1),
+          opacity 0.3s;
+      }
+      #demo .g.on .pt {
+        transform: scale(1);
+      }
+      #curve-demo {
+        transition: stroke-dashoffset 1.15s cubic-bezier(0.3, 0.55, 0.3, 1);
+      }
+      @media (max-width: 900px) {
+        .hero-in {
+          grid-template-columns: 1fr;
+          gap: 26px;
+        }
+        .hero {
+          padding-top: 26px;
+        }
+        .hero p.lede {
+          max-width: none;
+        }
+      }
+
+      /* ---------- strip ---------- */
+      .strip {
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        background: var(--card-2);
+      }
+      .strip-in {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+      .strip .it {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .strip .it svg {
+        width: 18px;
+        height: 18px;
+        color: var(--accent);
+        flex: none;
+        margin-top: 3px;
+      }
+      .strip .it b {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+      .strip .it span {
+        display: block;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        line-height: 1.5;
+        margin-top: 2px;
+      }
+      @media (max-width: 820px) {
+        .strip-in {
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+        }
+      }
+      @media (max-width: 430px) {
+        .strip-in {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ---------- sections ---------- */
+      section[id] {
+        scroll-margin-top: 76px;
+      }
+      section.blk {
+        padding: 64px 0;
+      }
+      section.blk.tight {
+        padding: 48px 0;
+      }
+      .sec-head {
+        max-width: 62ch;
+      }
+      .sec-head h2 {
+        font-size: clamp(23px, 3.2vw, 33px);
+        font-weight: 650;
+        margin: 9px 0 0;
+      }
+      .sec-head p {
+        color: var(--ink-soft);
+        margin: 12px 0 0;
+        font-size: 16.5px;
+        line-height: 1.8;
+      }
+      .rule {
+        height: 1px;
+        background: var(--rule);
+        margin: 0;
+      }
+
+      /* showcase */
+      .showcase {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 216px;
+        gap: 26px;
+        align-items: end;
+        margin-top: 30px;
+      }
+      .frame {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .frame .bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--rule);
+        background: var(--card-2);
+      }
+      .frame .bar i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #dcd6c6;
+        flex: none;
+      }
+      .frame .bar span {
+        margin-inline-start: 8px;
+        font-size: 11px;
+        color: var(--ink-faint);
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        direction: ltr;
+      }
+      .frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .phone {
+        background: var(--card);
+        border: 1px solid var(--rule-2);
+        border-radius: 26px;
+        padding: 7px;
+        box-shadow: var(--shadow);
+        position: relative;
+      }
+      .phone img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+      }
+      .showcase figcaption {
+        grid-column: 1/-1;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        margin-top: 2px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 820px) {
+        .showcase {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .phone {
+          width: 210px;
+          justify-self: center;
+        }
+      }
+
+      /* how it works */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 30px;
+      }
+      .card2 {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 20px 20px 22px;
+        position: relative;
+      }
+      .card2 .n {
+        font-family: var(--serif);
+        font-size: 13px;
+        color: var(--gold-ink);
+        letter-spacing: 0.08em;
+        font-variant-numeric: tabular-nums;
+      }
+      .card2 h3 {
+        font-size: 17px;
+        font-weight: 650;
+        margin: 8px 0 7px;
+      }
+      .card2 p {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.72;
+        color: var(--ink-soft);
+      }
+      .card2 svg.ic {
+        width: 20px;
+        height: 20px;
+        color: var(--accent);
+        margin-bottom: 10px;
+        display: block;
+      }
+      @media (max-width: 820px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* engine */
+      .engine {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 34px;
+        align-items: center;
+        margin-top: 26px;
+      }
+      .chain {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .chain .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 13px;
+        background: var(--card-2);
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+      }
+      .chain .row .lbl {
+        font-size: 11.5px;
+        color: var(--ink-faint);
+        white-space: nowrap;
+        min-width: 74px;
+      }
+      .chain .row .val {
+        font-family: var(--serif);
+        font-size: 18px;
+        direction: ltr;
+        margin-inline-start: auto;
+        letter-spacing: 0.01em;
+      }
+      .chain .arrow {
+        align-self: center;
+        color: var(--rule-2);
+      }
+      .chain .arrow svg {
+        width: 14px;
+        height: 14px;
+        display: block;
+      }
+      .chain .out {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 4px;
+      }
+      .chain .out span {
+        font-size: 11.5px;
+        color: var(--ink-soft);
+        background: var(--card-2);
+        border: 1px dashed var(--rule-2);
+        border-radius: 7px;
+        padding: 4px 9px;
+      }
+      @media (max-width: 820px) {
+        .engine {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+      }
+
+      /* syllabus */
+      .units {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+        margin-top: 28px;
+      }
+      .unit h3 {
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+        margin: 0 0 10px;
+      }
+      .unit h3 .en {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        direction: ltr;
+      }
+      .unit ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--rule);
+      }
+      .unit li {
+        border-bottom: 1px solid var(--rule);
+      }
+      .unit .r {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 11px 2px;
+        font-size: 14.5px;
+        text-decoration: none;
+      }
+      .unit .r .idx {
+        font-size: 11.5px;
+        color: var(--ink-faint);
+        font-variant-numeric: tabular-nums;
+        width: 30px;
+        flex: none;
+        direction: ltr;
+      }
+      .unit .r .t {
+        flex: 1;
+        min-width: 0;
+        line-height: 1.45;
+      }
+      .unit li.live .r {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        padding: 12px 12px;
+        margin: 5px 0;
+      }
+      .unit li.live .t {
+        font-weight: 600;
+      }
+      .unit li.live .r:hover .t {
+        color: var(--accent);
+      }
+      .unit .soon .t {
+        color: var(--ink-faint);
+      }
+      .prog {
+        display: block;
+        font-size: 11px;
+        color: var(--accent);
+        margin-top: 3px;
+        font-weight: 500;
+      }
+      .prog[hidden] {
+        display: none;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 600;
+        color: #fffdf8;
+        background: var(--accent);
+        border-radius: 4px;
+        padding: 1px 6px;
+        margin-inline-start: 7px;
+        vertical-align: 2px;
+      }
+      .go {
+        font-size: 11.5px;
+        color: var(--ink-faint);
+        white-space: nowrap;
+      }
+      .unit li.live .go {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      @media (max-width: 820px) {
+        .units {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+      }
+
+      /* faq */
+      .faq {
+        margin-top: 24px;
+        border-top: 1px solid var(--rule);
+      }
+      .faq details {
+        border-bottom: 1px solid var(--rule);
+      }
+      .faq summary {
+        cursor: pointer;
+        padding: 16px 2px;
+        font-size: 16px;
+        font-weight: 600;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq summary .pm {
+        margin-inline-start: auto;
+        width: 18px;
+        height: 18px;
+        color: var(--ink-faint);
+        flex: none;
+        transition: transform 0.25s;
+      }
+      .faq details[open] summary .pm {
+        transform: rotate(45deg);
+        color: var(--accent);
+      }
+      .faq .a {
+        padding: 0 2px 18px;
+        color: var(--ink-soft);
+        font-size: 15px;
+        line-height: 1.8;
+        max-width: 70ch;
+      }
+      .faq .a p {
+        margin: 0;
+      }
+
+      /* support */
+      .support-sec {
+        padding: 0 0 56px;
+      }
+      .support-in {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 16px;
+        padding: 26px 26px 24px;
+        position: relative;
+        overflow: hidden;
+      }
+      .support-in::before {
+        content: "";
+        position: absolute;
+        inset-inline-end: -40px;
+        top: -40px;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(201, 150, 47, 0.13),
+          transparent 68%
+        );
+      }
+      .support-in h2 {
+        font-size: 19px;
+        font-weight: 650;
+        margin: 0 0 7px;
+      }
+      .support-in p {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--ink-soft);
+        line-height: 1.75;
+        max-width: 56ch;
+      }
+      .pay {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+        position: relative;
+      }
+      .pay code {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        direction: ltr;
+        unicode-bidi: isolate;
+        background: var(--card-2);
+        border: 1px solid var(--rule);
+        border-radius: 9px;
+        padding: 9px 13px;
+        flex: 1;
+        min-width: 200px;
+        white-space: nowrap;
+        overflow-x: auto;
+      }
+      .copy {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 44px;
+        padding: 0 15px;
+        border: 1px solid var(--rule-2);
+        background: var(--card);
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .copy:hover {
+        background: #fff;
+        border-color: #bdb6a3;
+      }
+      .copy.done {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .copy svg {
+        width: 14px;
+        height: 14px;
+      }
+      .paynote {
+        font-size: 12px;
+        color: var(--ink-faint);
+        margin-top: 10px;
+      }
+
+      /* support CTA + modal */
+      .support-cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-top: 18px;
+        position: relative;
+      }
+      .support-note {
+        font-size: 12.5px;
+        color: var(--ink-faint);
+      }
+      .btn.donate {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fffdf8;
+        box-shadow: 0 12px 26px -18px rgba(11, 90, 77, 0.95);
+      }
+      .btn.donate:hover {
+        background: var(--accent-2);
+        border-color: var(--accent-2);
+      }
+      .btn.donate svg {
+        width: 17px;
+        height: 17px;
+      }
+      dialog.modal {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        max-height: 100%;
+        overflow: auto;
+      }
+      dialog.modal::backdrop {
+        background: rgba(26, 26, 24, 0.5);
+        -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
+      }
+      dialog.modal[open] {
+        display: grid;
+        place-items: center;
+        position: fixed;
+        inset: 0;
+      }
+      .modal-in {
+        position: relative;
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 18px;
+        padding: 26px 24px 22px;
+        box-shadow: 0 34px 80px -44px rgba(26, 26, 24, 0.95);
+        width: min(92vw, 430px);
+        margin: auto;
+        animation: pop 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.04) both;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 14px, 0) scale(0.975);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .modal-x {
+        position: absolute;
+        top: 11px;
+        inset-inline-end: 11px;
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        background: var(--card);
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .modal-x:hover {
+        background: var(--card-2);
+      }
+      .modal-x svg {
+        width: 15px;
+        height: 15px;
+      }
+      .modal-in h2 {
+        font-size: 20px;
+        margin: 8px 0 0;
+      }
+      .modal-in > p {
+        font-size: 14px;
+        color: var(--ink-soft);
+        margin: 10px 0 0;
+        line-height: 1.7;
+      }
+      .payname {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 16px;
+        background: var(--card-2);
+        border: 1px solid var(--rule);
+        border-radius: 11px;
+        padding: 11px 14px;
+      }
+      .payname .plab {
+        font-size: 11px;
+        color: var(--ink-faint);
+        letter-spacing: 0.06em;
+      }
+      .payname b {
+        font-size: 16px;
+        font-weight: 600;
+        margin-inline-start: auto;
+        letter-spacing: 0.01em;
+      }
+      .modal-in .pay {
+        margin-top: 10px;
+      }
+      .modal-in .paynote {
+        margin-top: 12px;
+      }
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      .ic-check {
+        display: none;
+      }
+      .copy.done .ic-copy {
+        display: none;
+      }
+      .copy.done .ic-check {
+        display: inline-block;
+      }
+      .thanks {
+        margin-top: 12px;
+        background: #f1f7f4;
+        border: 1px solid #cfe3da;
+        border-radius: 11px;
+        padding: 11px 14px;
+        animation: stepDown 0.34s cubic-bezier(0.19, 0.72, 0.28, 1) both;
+      }
+      .thanks[hidden] {
+        display: none;
+      }
+      .thanks b {
+        display: block;
+        font-size: 14.5px;
+        color: var(--accent);
+        font-weight: 650;
+      }
+      .thanks p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--ink-soft);
+      }
+      .manual {
+        margin-top: 10px;
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: var(--gold-ink);
+        background: #fbf5e4;
+        border: 1px solid #ecdfbe;
+        border-radius: 9px;
+        padding: 8px 11px;
+      }
+      .manual[hidden] {
+        display: none;
+      }
+      code.selectable {
+        user-select: text;
+        -webkit-user-select: text;
+        cursor: text;
+        background: #fbf5e4;
+        border-color: #ecdfbe;
+      }
+
+      /* footer credit */
+      .credit {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 9px;
+        margin: 0;
+        font-size: 12px;
+        color: var(--ink-faint);
+      }
+      .credit .csep {
+        color: var(--rule-2);
+      }
+      .credit a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        border-bottom: 1px solid rgba(11, 90, 77, 0.32);
+        padding-bottom: 1px;
+        transition:
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .credit a:hover {
+        color: var(--accent-2);
+        border-bottom-color: currentColor;
+      }
+      footer .fin {
+        padding-bottom: 14px;
+      }
+      footer .creditrow {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 14px 20px 0;
+        border-top: 1px solid var(--rule);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* landing motion */
+      @keyframes riseIn {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 16px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .hero .eyebrow,
+      .hero h1,
+      .hero p.lede,
+      .hero .cta,
+      .hero .facts {
+        animation: riseIn 0.66s cubic-bezier(0.19, 0.72, 0.28, 1) both;
+      }
+      .hero .eyebrow {
+        animation-delay: 0.06s;
+      }
+      .hero h1 {
+        animation-delay: 0.14s;
+      }
+      .hero p.lede {
+        animation-delay: 0.23s;
+      }
+      .hero .cta {
+        animation-delay: 0.32s;
+      }
+      .hero .facts {
+        animation-delay: 0.41s;
+      }
+      .hero .demo {
+        animation: riseIn 0.8s cubic-bezier(0.19, 0.72, 0.28, 1) both;
+        animation-delay: 0.19s;
+      }
+      .hero h1 em {
+        background-size: 0% 100%;
+        background-repeat: no-repeat;
+        animation: mark 0.9s cubic-bezier(0.22, 0.7, 0.3, 1) 0.55s both;
+      }
+      @keyframes mark {
+        from {
+          background-size: 0% 100%;
+        }
+        to {
+          background-size: 100% 100%;
+        }
+      }
+      .js .reveal {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+        transition:
+          opacity 0.62s cubic-bezier(0.19, 0.72, 0.28, 1),
+          transform 0.62s cubic-bezier(0.19, 0.72, 0.28, 1);
+        transition-delay: calc(var(--i, 0) * 68ms);
+      }
+      .js .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      .js .frame.reveal,
+      .js .phone.reveal {
+        transform: translate3d(0, 22px, 0) scale(0.985);
+      }
+      .js .frame.reveal.in,
+      .js .phone.reveal.in {
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .js .reveal,
+        .js .reveal.in {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      /* footer */
+      footer {
+        border-top: 1px solid var(--rule);
+        padding: 26px 0 40px;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        line-height: 1.8;
+      }
+      footer .fin {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      footer a {
+        color: var(--ink-soft);
+        text-decoration: none;
+        border-bottom: 1px solid var(--rule-2);
+      }
+      footer a:hover {
+        color: var(--ink);
+      }
+      footer b {
+        color: var(--ink-soft);
+        font-weight: 600;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+    <header class="nav">
+      <div class="nav-in">
+        <a class="brand" href="index.html" aria-label="Mathy — الرئيسية">
+          <svg viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="32" height="32" rx="9" fill="#0b5a4d" />
+            <path
+              d="M6 25c4 0 5-12 9-12s4 9 7 9 3-6 6-6"
+              stroke="#f5f2e9"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <circle cx="15" cy="13" r="2.2" fill="#e0b34a" />
+          </svg>
+          <b>Mathy</b>
+          <i>رياضيات · تالتة ثانوي</i>
+        </a>
+        <nav class="navlinks" aria-label="أقسام الصفحة">
+          <a href="#lesson">الدرس</a>
+          <a href="#how">إزاي بيشتغل</a>
+          <a href="#syllabus">المنهج</a>
+          <a href="#faq">أسئلة</a>
+          <a class="btn primary" href="lesson-9-6.html">
+            افتح الدرس
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap hero-in">
+          <div>
+            <span class="eyebrow"
+              >مدارس التكنولوجيا التطبيقية · الصف الثالث الثانوي</span
+            >
+            <h1>المسألة بتتحل <em>قدام عينك</em>، خطوة بخطوة.</h1>
+            <p class="lede">
+              كل ضغطة على «الخطوة اللي بعدها» بتنزّل الخطوة الجديدة مع شرحها
+              وسببها، والرسم بيتغيّر في نفس اللحظة. المنهج زي ما هو، بس الحركة
+              بتخليك تشوف منين كل رقم جاي.
+            </p>
+            <div class="cta">
+              <a class="btn primary" href="lesson-9-6.html">
+                افتح درس رسم المنحنى
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 6l-6 6 6 6" />
+                </svg>
+              </a>
+              <a class="btn ghost" href="#how">شوف إزاي بيشتغل</a>
+            </div>
+            <div class="facts">
+              <span
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 7h16" />
+                  <path d="M4 12h10" />
+                  <path d="M4 17h13" /></svg
+                >16 خطوة</span
+              >
+              <span
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 16V4" />
+                  <path d="M7 9l5-5 5 5" />
+                  <path d="M5 20h14" /></svg
+                >يشتغل من غير نت</span
+              >
+              <span
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 18h6" />
+                  <path
+                    d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.7V16h5.6v-.5c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3z"
+                  /></svg
+                >تلميح لكل خطوة</span
+              >
+            </div>
+          </div>
+
+          <div class="demo" aria-label="معاينة مصغّرة للدرس">
+            <div class="demo-bar">
+              <i></i><i></i><i></i>
+              <span>mathy.vercel.app/lesson-9-6</span>
+            </div>
+            <div class="demo-body">
+              <svg
+                id="demo"
+                viewBox="0 0 420 330"
+                role="img"
+                aria-label="منحنى الدالة f(x) = x³ − 3x² + 4 مع النقاط الحرجة ونقطة الانعطاف"
+              >
+                <g
+                  stroke="#e8e3d5"
+                  stroke-width="1"
+                  shape-rendering="crispEdges"
+                >
+                  <line x1="145" y1="22" x2="145" y2="288" />
+                  <line x1="222.9" y1="22" x2="222.9" y2="288" />
+                  <line x1="300.8" y1="22" x2="300.8" y2="288" />
+                  <line x1="36" y1="58.9" x2="402" y2="58.9" />
+                  <line x1="36" y1="132.8" x2="402" y2="132.8" />
+                  <line x1="36" y1="206.7" x2="402" y2="206.7" />
+                  <line x1="36" y1="280.7" x2="402" y2="280.7" />
+                </g>
+                <g stroke="#4a473f" stroke-width="1.3">
+                  <line x1="36" y1="206.7" x2="404" y2="206.7" />
+                  <line x1="145" y1="290" x2="145" y2="20" />
+                </g>
+                <g
+                  fill="#8b877c"
+                  font-family="Plex AR,Tahoma,sans-serif"
+                  font-size="11"
+                  text-anchor="middle"
+                >
+                  <text x="222.9" y="222">1</text>
+                  <text x="300.8" y="222">2</text>
+                  <text x="379" y="222">3</text>
+                  <text x="130" y="222">0</text>
+                </g>
+                <g
+                  fill="#8b877c"
+                  font-family="Plex AR,Tahoma,sans-serif"
+                  font-size="11"
+                  text-anchor="end"
+                >
+                  <text x="138" y="62">4</text>
+                  <text x="138" y="136">2</text>
+                  <text x="138" y="210.7">0</text>
+                </g>
+                <path
+                  id="curve-demo"
+                  d="M49.3 295.0 L51.0 285.7 L52.6 276.6 L54.3 267.8 L56.0 259.2 L57.6 250.8 L59.3 242.6 L61.0 234.6 L62.6 226.8 L64.3 219.3 L65.9 211.9 L67.6 204.8 L69.3 197.8 L70.9 191.1 L72.6 184.5 L74.3 178.2 L75.9 172.0 L77.6 166.0 L79.3 160.3 L80.9 154.7 L82.6 149.2 L84.2 144.0 L85.9 139.0 L87.6 134.1 L89.2 129.4 L90.9 124.9 L92.6 120.5 L94.2 116.4 L95.9 112.3 L97.6 108.5 L99.2 104.8 L100.9 101.3 L102.5 97.9 L104.2 94.7 L105.9 91.6 L107.5 88.7 L109.2 86.0 L110.9 83.4 L112.5 80.9 L114.2 78.6 L115.9 76.4 L117.5 74.4 L119.2 72.5 L120.8 70.7 L122.5 69.1 L124.2 67.6 L125.8 66.2 L127.5 65.0 L129.2 63.9 L130.8 62.9 L132.5 62.0 L134.2 61.2 L135.8 60.6 L137.5 60.0 L139.1 59.6 L140.8 59.3 L142.5 59.1 L144.1 59.0 L145.8 59.0 L147.5 59.1 L149.1 59.2 L150.8 59.5 L152.5 59.9 L154.1 60.4 L155.8 61.0 L157.4 61.6 L159.1 62.4 L160.8 63.2 L162.4 64.1 L164.1 65.1 L165.8 66.1 L167.4 67.2 L169.1 68.4 L170.8 69.7 L172.4 71.1 L174.1 72.5 L175.7 73.9 L177.4 75.5 L179.1 77.0 L180.7 78.7 L182.4 80.4 L184.1 82.1 L185.7 84.0 L187.4 85.8 L189.1 87.7 L190.7 89.6 L192.4 91.6 L194.0 93.7 L195.7 95.7 L197.4 97.8 L199.0 99.9 L200.7 102.1 L202.4 104.3 L204.0 106.5 L205.7 108.7 L207.4 111.0 L209.0 113.3 L210.7 115.6 L212.3 117.9 L214.0 120.2 L215.7 122.6 L217.3 124.9 L219.0 127.3 L220.7 129.7 L222.3 132.0 L224.0 134.4 L225.7 136.8 L227.3 139.1 L229.0 141.5 L230.6 143.8 L232.3 146.2 L234.0 148.5 L235.6 150.8 L237.3 153.1 L239.0 155.4 L240.6 157.6 L242.3 159.9 L244.0 162.1 L245.6 164.3 L247.3 166.4 L248.9 168.5 L250.6 170.6 L252.3 172.7 L253.9 174.7 L255.6 176.6 L257.3 178.6 L258.9 180.5 L260.6 182.3 L262.3 184.1 L263.9 185.8 L265.6 187.5 L267.2 189.1 L268.9 190.7 L270.6 192.2 L272.2 193.7 L273.9 195.0 L275.6 196.4 L277.2 197.6 L278.9 198.8 L280.6 199.9 L282.2 200.9 L283.9 201.9 L285.5 202.8 L287.2 203.6 L288.9 204.3 L290.5 204.9 L292.2 205.4 L293.9 205.9 L295.5 206.2 L297.2 206.5 L298.9 206.7 L300.5 206.7 L302.2 206.7 L303.8 206.5 L305.5 206.3 L307.2 206.0 L308.8 205.5 L310.5 204.9 L312.2 204.2 L313.8 203.4 L315.5 202.5 L317.2 201.5 L318.8 200.3 L320.5 199.0 L322.1 197.6 L323.8 196.1 L325.5 194.4 L327.1 192.6 L328.8 190.6 L330.5 188.6 L332.1 186.3 L333.8 184.0 L335.5 181.5 L337.1 178.8 L338.8 176.0 L340.4 173.1 L342.1 170.0 L343.8 166.7 L345.4 163.3 L347.1 159.7 L348.8 156.0 L350.4 152.1 L352.1 148.0 L353.8 143.8 L355.4 139.4 L357.1 134.8 L358.7 130.0 L360.4 125.1 L362.1 120.0 L363.7 114.7 L365.4 109.2 L367.1 103.6 L368.7 97.7 L370.4 91.7 L372.1 85.5 L373.7 79.1 L375.4 72.5 L377.0 65.7 L378.7 58.6 L380.4 51.4 L382.0 44.0 L383.7 36.4 L385.4 28.6 L387.0 20.5 L388.7 12.2"
+                  fill="none"
+                  stroke="#0b5a4d"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <g class="g" data-g="crit">
+                  <g class="pt" transform-origin="145 58.9">
+                    <circle
+                      cx="145"
+                      cy="58.9"
+                      r="5.4"
+                      fill="#a83a2a"
+                      stroke="#fffdf8"
+                      stroke-width="2.4"
+                    />
+                  </g>
+                  <g class="pt" transform-origin="300.8 206.7">
+                    <circle
+                      cx="300.8"
+                      cy="206.7"
+                      r="5.4"
+                      fill="#1d6280"
+                      stroke="#fffdf8"
+                      stroke-width="2.4"
+                    />
+                  </g>
+                  <g class="pt" transform-origin="222.9 132.8">
+                    <circle
+                      cx="222.9"
+                      cy="132.8"
+                      r="4.6"
+                      fill="#fffdf8"
+                      stroke="#8a6a17"
+                      stroke-width="2.4"
+                    />
+                  </g>
+                </g>
+                <g
+                  class="g"
+                  data-g="type"
+                  font-family="Plex AR,Tahoma,sans-serif"
+                  font-size="11.5"
+                  font-weight="600"
+                >
+                  <text x="152" y="48" fill="#a83a2a" text-anchor="start">
+                    عظمى
+                  </text>
+                  <text x="293" y="232" fill="#1d6280" text-anchor="end">
+                    صغرى
+                  </text>
+                </g>
+                <g
+                  class="g"
+                  data-g="infl"
+                  font-family="Plex AR,Tahoma,sans-serif"
+                  font-size="11.5"
+                  font-weight="600"
+                >
+                  <text x="233" y="128" fill="#8a6a17" text-anchor="start">
+                    انعطاف
+                  </text>
+                </g>
+              </svg>
+            </div>
+            <div class="demo-foot">
+              <div class="demo-cap" id="demo-cap">
+                المشتقة الأولى بصفر بتدينا النقطتين الحرجتين، وبس.
+              </div>
+              <button class="demo-btn" id="demo-next" type="button">
+                <span>الخطوة اللي بعدها</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 6l-6 6 6 6" />
+                </svg>
+              </button>
+            </div>
+            <p class="demo-note">
+              معاينة مصغّرة للحركة — الدرس الكامل فيه الرسم والجداول والشرح.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="strip">
+        <div class="strip-in" data-stagger>
+          <div class="it">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16" />
+              <path d="M4 12h10" />
+              <path d="M4 17h13" />
+            </svg>
+            <div>
+              <b>السبب قبل الخطوة</b
+              ><span>كل خطوة بتقول ليه بنعملها وإيه اللي بيترتب عليها</span>
+            </div>
+          </div>
+          <div class="it">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 20h18" />
+              <path d="M4 16c4 0 4-9 8-9s4 6 8 6" />
+            </svg>
+            <div>
+              <b>الرسم محسوب</b><span>من الدالة نفسها، مش مرسوم بالإيد</span>
+            </div>
+          </div>
+          <div class="it">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 16V4" />
+              <path d="M7 9l5-5 5 5" />
+              <path d="M5 20h14" />
+            </svg>
+            <div><b>أوفلاين</b><span>بعد أول زيارة بيفتح من غير نت</span></div>
+          </div>
+          <div class="it">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="7" y="3" width="10" height="18" rx="2.5" />
+              <path d="M11 18h2" />
+            </svg>
+            <div>
+              <b>الموبايل الأول</b><span>الدرس متظبّط على شاشة صغيرة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="blk" id="lesson">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="eyebrow">من جوّه الدرس</span>
+            <h2>ده الدرس نفسه، مش صورة منه.</h2>
+            <p>
+              الصورتين دول من الصفحة وهي شغالة: على الكمبيوتر وعلى الموبايل. نفس
+              الصفحة اللي هتفتحها، مفيش نسخة تانية أسهل.
+            </p>
+          </div>
+          <div class="showcase">
+            <figure class="frame reveal" style="margin: 0">
+              <div class="bar">
+                <i></i><i></i><i></i><span>mathy.vercel.app/lesson-9-6</span>
+              </div>
+              <img
+                src="img/lesson-desktop.webp"
+                width="1400"
+                height="875"
+                alt="درس رسم المنحنى على الكمبيوتر: الرسم على الشمال والشرح على اليمين، مع النقاط الحرجة ونقطة الانعطاف على المنحنى"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="phone reveal" style="margin: 0">
+              <img
+                src="img/lesson-phone.webp"
+                width="585"
+                height="1170"
+                alt="نفس الدرس على الموبايل: الرسم فوق والشرح تحته وأزرار الخطوات"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figcaption>
+              <span
+                >مثال 1 — رسم منحنى
+                <span class="m">f(x) = x³ − 3x² + 4</span></span
+              >
+              <span>16 خطوة · جدولا إشارة · تلميح لكل خطوة</span>
+            </figcaption>
+          </div>
+        </div>
+      </section>
+
+      <div class="rule"></div>
+
+      <section class="blk" id="how">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="eyebrow">إزاي بيشتغل</span>
+            <h2>تلات حاجات بتفرق عن أي شرح مكتوب.</h2>
+            <p>
+              مش فيديو تقعد تتفرج عليه، ومش حل جاهز تنقله. الصفحة بتمشي معاك في
+              الحل.
+            </p>
+          </div>
+          <div class="cards" data-stagger>
+            <div class="card2">
+              <svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 6h16" />
+                <path d="M4 12h11" />
+                <path d="M4 18h7" />
+              </svg>
+              <div class="n">01</div>
+              <h3>تقرا الخطوة وسببها</h3>
+              <p>
+                سطر إنجليزي بصياغة واضحة، وتحته العربي، وبعده السبب: ليه بنعمل
+                كده، وإيه اللي هيترتب عليه في الرسم.
+              </p>
+            </div>
+            <div class="card2">
+              <svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 20h18" />
+                <path d="M4 16c4 0 4-9 8-9s4 6 8 6" />
+                <circle
+                  cx="12"
+                  cy="7"
+                  r="1.6"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+              <div class="n">02</div>
+              <h3>تشوف الرسم بيتغيّر معاها</h3>
+              <p>
+                النقطة والمماس والخط المتقطع بيظهروا في نفس لحظة الخطوة اللي
+                بتتكلم عنهم، مش قبلها ولا بعدها.
+              </p>
+            </div>
+            <div class="card2">
+              <svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12a8 8 0 1 0 3-6.2" />
+                <path d="M4 4v5h5" />
+              </svg>
+              <div class="n">03</div>
+              <h3>ترجع لأي خطوة في أي وقت</h3>
+              <p>
+                كل خطوة حالة كاملة، فترجع من النقط اللي تحت أو من الكيبورد، من
+                غير ما تعيد الحل من الأول.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="blk tight" id="engine">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="eyebrow">المحرك</span>
+            <h2>الرسم مش مرسوم بالإيد.</h2>
+            <p>
+              المحرك بياخد الأربع أرقام بتوع الدالة ويحسب منهم كل حاجة:
+              المشتقتين، النقاط الحرجة، القيم العظمى والصغرى، نقطة الانعطاف،
+              وجداول الإشارة. المنحنى والنقط طالعين من الحساب ده، فمفيش رقم على
+              الشاشة يتناقض مع الرسم.
+            </p>
+          </div>
+          <div class="engine reveal">
+            <div class="chain" aria-label="سلسلة الحساب">
+              <div class="row">
+                <span class="lbl">الدالة</span
+                ><span class="val">f(x) = x³ − 3x² + 4</span>
+              </div>
+              <div class="arrow">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 5v14" />
+                  <path d="M6 13l6 6 6-6" />
+                </svg>
+              </div>
+              <div class="row">
+                <span class="lbl">المشتقة</span
+                ><span class="val">f′(x) = 3x² − 6x</span>
+              </div>
+              <div class="arrow">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 5v14" />
+                  <path d="M6 13l6 6 6-6" />
+                </svg>
+              </div>
+              <div class="row">
+                <span class="lbl">المشتقة التانية</span
+                ><span class="val">f″(x) = 6x − 6</span>
+              </div>
+              <div class="out">
+                <span>نقطتان حرجتان</span><span>عظمى محلية</span
+                ><span>صغرى محلية</span><span>نقطة انعطاف</span
+                ><span>جدولا إشارة</span>
+              </div>
+            </div>
+            <figure class="frame" style="margin: 0">
+              <div class="bar">
+                <i></i><i></i><i></i><span>جدولا الإشارة</span>
+              </div>
+              <img
+                src="img/lesson-tables.webp"
+                width="1200"
+                height="750"
+                alt="خطوة الجداول في الدرس: جدول التزايد والتناقص وجدول التقعر، محسوبين من إشارة المشتقتين"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <div class="rule"></div>
+
+      <section class="blk" id="syllabus">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="eyebrow">المنهج</span>
+            <h2>الوحدة 9 والوحدة 10 — الترم الأول.</h2>
+            <p>
+              الوحدتين 9 و10 كاملين: ستاشر درس بشرح متحرك، من المشتقات لحد
+              المصفوفات. كل درس مبني على أمثلة الكتاب.
+            </p>
+          </div>
+          <div class="units" data-stagger>
+            <div class="unit">
+              <h3>الوحدة 9 <span class="en">Differentiation</span></h3>
+              <ol>
+                <li class="live">
+                  <a class="r" href="lesson-9-1.html"
+                    ><span class="idx">9-1</span
+                    ><span class="t"
+                      >المشتقات العليا وقواعد الاشتقاق<span class="tag"
+                        >جاهز</span
+                      ><span class="prog" data-prog="9-1" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-9-2.html"
+                    ><span class="idx">9-2</span
+                    ><span class="t"
+                      >النقاط الحرجة<span class="tag">جاهز</span
+                      ><span class="prog" data-prog="9-2" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-9-3.html"
+                    ><span class="idx">9-3</span
+                    ><span class="t"
+                      >القيم العظمى والصغرى المحلية وجدول إشارة المشتقة<span
+                        class="tag"
+                        >جاهز</span
+                      ><span class="prog" data-prog="9-3" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-9-4.html"
+                    ><span class="idx">9-4</span
+                    ><span class="t"
+                      >القيم المطلقة على فترة مغلقة<span class="tag">جاهز</span
+                      ><span class="prog" data-prog="9-4" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-9-5.html"
+                    ><span class="idx">9-5</span
+                    ><span class="t"
+                      >التقعر ونقاط الانعطاف<span class="tag">جاهز</span
+                      ><span class="prog" data-prog="9-5" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-9-6.html"
+                    ><span class="idx">9-6</span
+                    ><span class="t"
+                      >رسم منحنى الدالة<span class="tag">جاهز</span
+                      ><span class="prog" data-prog="9-6" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-9-7.html"
+                    ><span class="idx">9-7</span
+                    ><span class="t"
+                      >تطبيقات على العظمى والصغرى<span class="tag">جاهز</span
+                      ><span class="prog" data-prog="9-7" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-9-8.html"
+                    ><span class="idx">9-8</span
+                    ><span class="t"
+                      >مراجعة وامتحان الوحدة<span class="tag">جاهز</span
+                      ><span class="prog" data-prog="9-8" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+              </ol>
+            </div>
+            <div class="unit">
+              <h3>الوحدة 10 <span class="en">Algebra 2</span></h3>
+              <ol>
+                <li class="live">
+                  <a class="r" href="lesson-10-1.html"
+                    ><span class="idx">10-1</span
+                    ><span class="t"
+                      >التباديل<span class="tag">جاهز</span
+                      ><span class="prog" data-prog="10-1" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-10-2.html"
+                    ><span class="idx">10-2</span
+                    ><span class="t"
+                      >التوافيق<span class="tag">جاهز</span
+                      ><span class="prog" data-prog="10-2" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-10-3.html"
+                    ><span class="idx">10-3</span
+                    ><span class="t"
+                      >نظرية ذات الحدين والحد العام<span class="tag">جاهز</span
+                      ><span class="prog" data-prog="10-3" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-10-4.html"
+                    ><span class="idx">10-4</span
+                    ><span class="t"
+                      >المحددات<span class="tag">جاهز</span
+                      ><span class="prog" data-prog="10-4" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-10-5.html"
+                    ><span class="idx">10-5</span
+                    ><span class="t"
+                      >المصفوفات وعملياتها<span class="tag">جاهز</span
+                      ><span class="prog" data-prog="10-5" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-10-6.html"
+                    ><span class="idx">10-6</span
+                    ><span class="t"
+                      >المصفوفة المعكوسة<span class="tag">جاهز</span
+                      ><span class="prog" data-prog="10-6" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-10-7.html"
+                    ><span class="idx">10-7</span
+                    ><span class="t"
+                      >حل المعادلات بالمصفوفة المعكوسة<span class="tag"
+                        >جاهز</span
+                      ><span class="prog" data-prog="10-7" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+                <li class="live">
+                  <a class="r" href="lesson-10-8.html"
+                    ><span class="idx">10-8</span
+                    ><span class="t"
+                      >مراجعة وامتحان الوحدة<span class="tag">جاهز</span
+                      ><span class="prog" data-prog="10-8" hidden></span></span
+                    ><span class="go">افتح الدرس ›</span></a
+                  >
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="blk tight" id="faq">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="eyebrow">أسئلة</span>
+            <h2>أسئلة بتتكرر.</h2>
+          </div>
+          <div class="faq reveal">
+            <details>
+              <summary>
+                الموقع محتاج إنترنت؟<svg
+                  class="pm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+              </summary>
+              <div class="a">
+                <p>
+                  أول زيارة بتحمّل الدرس، وبعد كده بيفتح من غير نت. الصفحة كلها
+                  خفيفة عشان تفتح على شبكة ضعيفة.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                الشرح من الكتاب ولا مكتوب مخصوص؟<svg
+                  class="pm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+              </summary>
+              <div class="a">
+                <p>
+                  الموضوع والخطوات والمصطلحات زي المنهج بالظبط، عشان تقابل نفس
+                  الأسماء في الامتحان. الصياغة والشرح مكتوبين مخصوص للموقع،
+                  والأرقام والمثال زي ما هم في الكتاب.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                فيه مساعد ذكاء اصطناعي يجاوبني؟<svg
+                  class="pm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+              </summary>
+              <div class="a">
+                <p>
+                  لأ، وده مقصود. مساعد الـ AI في الرياضة بيغلط في الحل، والطالب
+                  مش هيلاحظ الغلط بسهولة. بدل كده كل خطوة فيها زرار تلميح يشرح
+                  الفكرة من غير ما يقول الإجابة اللي جاية.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                الموقع مجاني؟<svg
+                  class="pm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+              </summary>
+              <div class="a">
+                <p>
+                  أيوه، كل الدروس مجانية. فيه خانة دعم اختيارية في آخر الصفحة
+                  الرئيسية لو حبيت تساهم في استمراره.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                بشتغل على أي متصفح؟<svg
+                  class="pm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+              </summary>
+              <div class="a">
+                <p>
+                  أي متصفح حديث على الموبايل أو الكمبيوتر. الخطوات محتاجة
+                  JavaScript عشان تتحرك، من غيرها بتقرا الشرح بس.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="support-sec" id="support">
+        <div class="wrap">
+          <div class="support-in reveal">
+            <h2>لو الموقع ساعدك</h2>
+            <p>
+              الموقع مجاني ومفتوح لكل الطلبة. لو حابب تدعم استمراره وتطوير
+              الدروس الباقية، اضغط الزرار — هتلاقي اسمي وعنوان إنستاباي، وتقدر
+              تنسخ العنوان بضغطة.
+            </p>
+            <div class="support-cta">
+              <button
+                class="btn donate"
+                id="donate-open"
+                type="button"
+                aria-haspopup="dialog"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 20s-7-4.35-7-9a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 4.65-7 9-7 9z"
+                  />
+                </svg>
+                ادعم الموقع
+              </button>
+              <span class="support-note"
+                >الدعم اختياري تماماً، ومش بيقفل أي درس.</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog
+      class="modal"
+      id="donate"
+      aria-labelledby="donate-h"
+      aria-describedby="donate-p"
+    >
+      <div class="modal-in">
+        <button
+          class="modal-x"
+          id="donate-x"
+          type="button"
+          aria-label="اقفل النافذة"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12" />
+            <path d="M18 6L6 18" />
+          </svg>
+        </button>
+        <span class="eyebrow">دعم اختياري</span>
+        <h2 id="donate-h">ادعم Mathy على إنستاباي</h2>
+        <p id="donate-p">
+          ابعت أي مبلغ تحبه على العنوان اللي تحت. الاسم اللي هيظهرلك على
+          إنستاباي هو:
+        </p>
+        <div class="payname">
+          <span class="plab">الاسم</span><b>Youssef Elshenawy</b>
+        </div>
+        <div class="pay">
+          <code id="payaddr">ysheno@instapay</code>
+          <button
+            class="copy"
+            id="copyaddr"
+            type="button"
+            aria-describedby="thanks"
+          >
+            <svg
+              class="ic ic-copy"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15V5a2 2 0 0 1 2-2h8" />
+            </svg>
+            <svg
+              class="ic ic-check"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 12.5l5 5L20 6.5" />
+            </svg>
+            <span>نسخ العنوان</span>
+          </button>
+        </div>
+        <div class="thanks" id="thanks" hidden role="status">
+          <b>شكراً إنك بتساند الموقع.</b>
+          <p>
+            التحويل بيروح على إنستاباي على طول بعد ما تحوّل من تطبيق البنك أو
+            المحفظة، ومش محتاج أي خطوة تانية من هنا.
+          </p>
+        </div>
+        <p class="manual" id="manual" hidden>
+          النسخ التلقائي مش شغال في المتصفح ده. اختار العنوان من فوق وانسخه
+          بنفسك — هو مظلّل جاهز.
+        </p>
+        <p class="paynote">الدعم اختياري تماماً، ومش بيقفل أي درس.</p>
+      </div>
+    </dialog>
+
+    <footer>
+      <div class="wrap fin">
+        <div>
+          <b>Mathy</b> — رياضيات الصف الثالث الثانوي، مدارس التكنولوجيا
+          التطبيقية.<br />
+          الموضوع متوافق مع كتاب
+          <span dir="ltr" style="unicode-bidi: isolate"
+            >Mathematics, Student’s Guide, First Term 2023</span
+          >، الوحدة 9 والوحدة 10. الصياغة والشرح من إعداد الموقع.
+        </div>
+        <div style="text-align: end">
+          <a href="lesson-9-6.html">درس رسم المنحنى</a><br />
+          <a href="#main">فوق</a>
+        </div>
+      </div>
+      <div class="creditrow">
+        <p class="credit">
+          <span>© 2026 Mathy</span><span class="csep">·</span
+          ><span>كل الحقوق محفوظة</span>
+        </p>
+        <p class="credit">
+          <span dir="ltr" lang="en"
+            >Created by
+            <a
+              href="https://portfolio-one-red-wwmbqrp7dg.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              >Youssef Elshenawy</a
+            ></span
+          >
+        </p>
+      </div>
+    </footer>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://mathy.vercel.app/#org",
+            "name": "Mathy",
+            "url": "https://mathy.vercel.app/",
+            "description": "شرح متحرك لرياضيات الصف الثالث الثانوي في مدارس التكنولوجيا التطبيقية."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://mathy.vercel.app/#site",
+            "url": "https://mathy.vercel.app/",
+            "name": "Mathy",
+            "inLanguage": "ar",
+            "publisher": { "@id": "https://mathy.vercel.app/#org" }
+          },
+          {
+            "@type": "Course",
+            "name": "رياضيات — الصف الثالث الثانوي، مدارس التكنولوجيا التطبيقية",
+            "description": "منهج الرياضيات للصف الثالث الثانوي بشرح متحرك: كل خطوة في الحل بتنزل مع سببها والرسم بيتغيّر معاها.",
+            "inLanguage": "ar",
+            "provider": { "@id": "https://mathy.vercel.app/#org" },
+            "isAccessibleForFree": true,
+            "hasPart": [
+              {
+                "@type": "LearningResource",
+                "name": "الدرس 9-6: رسم منحنى الدالة التكعيبية",
+                "url": "https://mathy.vercel.app/lesson-9-6.html",
+                "learningResourceType": "شرح تفاعلي متحرك"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "الموقع محتاج إنترنت؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "أول زيارة بتحمّل الدرس، وبعد كده بيفتح من غير نت."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "الشرح من الكتاب ولا مكتوب مخصوص؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "الموضوع والخطوات والمصطلحات زي المنهج، والصياغة والشرح مكتوبين مخصوص للموقع."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "فيه مساعد ذكاء اصطناعي يجاوبني؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "لأ. بدل المساعد الآلي كل خطوة فيها تلميح يشرح الفكرة من غير ما يقول الإجابة اللي جاية."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "الموقع مجاني؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "أيوه، كل الدروس مجانية، وفيه خانة دعم اختيارية."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      (function () {
+        "use strict";
+        /* --- mini preview of the step motion --- */
+        var demo = document.getElementById("demo");
+        var cap = document.getElementById("demo-cap");
+        var nextBtn = document.getElementById("demo-next");
+        var REDUCED =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        var STEPS = [
+          {
+            g: [],
+            t: "عندنا دالة تكعيبية، ولسه معندناش أي فكرة عن شكل منحناها.",
+          },
+          {
+            g: ["crit"],
+            t: "المشتقة الأولى بصفر بتدينا النقطتين الحرجتين، وبس.",
+          },
+          {
+            g: ["crit", "type"],
+            t: "المشتقة التانية بتقول <b>أنهي نقطة عظمى وأنهي صغرى</b>.",
+          },
+          {
+            g: ["crit", "type", "infl"],
+            t: "ولما إشارتها تتغير، بيبقى فيه <b>نقطة انعطاف</b> بينهم.",
+          },
+          {
+            g: ["crit", "type", "infl", "curve"],
+            t: "وبعد كده المنحنى بيترسم من الدالة نفسها، والنقط بتقع عليه بالظبط.",
+          },
+        ];
+        var k = 0,
+          timer = null;
+        var curveEl = document.getElementById("curve-demo");
+        var CLEN = curveEl ? curveEl.getTotalLength() : 0;
+        if (curveEl) {
+          curveEl.style.strokeDasharray = CLEN;
+          curveEl.style.strokeDashoffset = CLEN;
+        }
+
+        function paint(i, animate) {
+          k = i;
+          var want = STEPS[i].g;
+          ["crit", "type", "infl"].forEach(function (name) {
+            var els = demo.querySelectorAll('[data-g="' + name + '"]');
+            for (var n = 0; n < els.length; n++)
+              els[n].classList.toggle("on", want.indexOf(name) > -1);
+          });
+          if (curveEl)
+            curveEl.style.strokeDashoffset =
+              want.indexOf("curve") > -1 ? 0 : CLEN;
+          cap.innerHTML = STEPS[i].t;
+          if (animate && !REDUCED) {
+            cap.classList.remove("arrive");
+            void cap.offsetWidth;
+            cap.classList.add("arrive");
+          }
+        }
+        function schedule() {
+          var hold = k === STEPS.length - 1 ? 4600 : 2500;
+          timer = setTimeout(function () {
+            if (k === STEPS.length - 1) {
+              paint(1, true);
+            } else {
+              paint(k + 1, true);
+            }
+            schedule();
+          }, hold);
+        }
+        function stop() {
+          if (timer) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+
+        nextBtn.addEventListener("click", function () {
+          stop();
+          paint((k + 1) % STEPS.length, true);
+        });
+        paint(1, false);
+        if (!REDUCED) {
+          schedule();
+        }
+
+        /* --- where the student stopped (silently skipped if storage is blocked) --- */
+        (function progressHint() {
+          try {
+            var raw = window.localStorage.getItem("mathy.v1.progress");
+            if (!raw) return;
+            var o = JSON.parse(raw);
+            if (!o || !o.lessons) return;
+            var els = document.querySelectorAll("[data-prog]");
+            for (var i = 0; i < els.length; i++) {
+              var r = o.lessons[els[i].getAttribute("data-prog")];
+              if (!r || !r.step) continue;
+              els[i].textContent = r.done
+                ? "خلصت الدرس ده"
+                : "واقف عند خطوة " + r.step + " من " + (r.steps || 16);
+              els[i].hidden = false;
+            }
+          } catch (e) {}
+        })();
+
+        /* --- donation modal ---
+     Native <dialog>: focus goes in, focus comes back, Esc closes for free.
+     Backdrop click and the close button do the same thing. */
+        var INSTAPAY = "ysheno@instapay";
+        var dlg = document.getElementById("donate");
+        var dlgOpen = document.getElementById("donate-open");
+        var dlgClose = document.getElementById("donate-x");
+        var code = document.getElementById("payaddr");
+        var btn = document.getElementById("copyaddr");
+        var lastFocus = null;
+
+        var thanks = document.getElementById("thanks");
+        var manual = document.getElementById("manual");
+
+        function label() {
+          return btn.querySelector("span");
+        }
+        function setCopied() {
+          btn.classList.add("done");
+          label().textContent = "تم النسخ";
+          if (thanks) thanks.hidden = false;
+          if (manual) manual.hidden = true;
+          if (code) code.classList.remove("selectable");
+        }
+        function setManual() {
+          btn.classList.remove("done");
+          label().textContent = "نسخ العنوان";
+          if (thanks) thanks.hidden = true;
+          if (manual) manual.hidden = false;
+          if (code) {
+            code.classList.add("selectable");
+            try {
+              var r = document.createRange();
+              r.selectNodeContents(code);
+              var sel = window.getSelection();
+              sel.removeAllRanges();
+              sel.addRange(r);
+            } catch (e) {}
+          }
+        }
+        function resetCopy() {
+          btn.classList.remove("done");
+          label().textContent = "نسخ العنوان";
+          if (thanks) thanks.hidden = true;
+          if (manual) manual.hidden = true;
+          if (code) code.classList.remove("selectable");
+        }
+        function fallback() {
+          try {
+            var r = document.createRange();
+            r.selectNodeContents(code);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(r);
+            var done = document.execCommand && document.execCommand("copy");
+            if (done) setCopied();
+            else setManual();
+          } catch (e) {
+            setManual();
+          }
+        }
+        btn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(INSTAPAY).then(setCopied, fallback);
+          } else {
+            fallback();
+          }
+        });
+
+        function openDonate() {
+          if (!dlg || typeof dlg.showModal !== "function") return;
+          lastFocus = document.activeElement;
+          resetCopy();
+          dlg.showModal();
+          document.body.classList.add("modal-open");
+          setTimeout(function () {
+            btn.focus({ preventScroll: true });
+          }, 30);
+        }
+        function closeDonate() {
+          if (!dlg || !dlg.open) return;
+          dlg.close();
+        }
+        if (dlgOpen) dlgOpen.addEventListener("click", openDonate);
+        if (dlgClose) dlgClose.addEventListener("click", closeDonate);
+        if (dlg) {
+          /* a click that lands on the dialog itself (not its card) is the backdrop */
+          dlg.addEventListener("click", function (e) {
+            if (e.target === dlg) closeDonate();
+          });
+          /* Esc fires cancel -> close; focus returns to the button either way */
+          dlg.addEventListener("close", function () {
+            document.body.classList.remove("modal-open");
+            if (lastFocus && lastFocus.focus)
+              lastFocus.focus({ preventScroll: true });
+          });
+        }
+
+        /* --- motion on scroll (one observer, no libraries) --- */
+        (function reveals() {
+          var items = [];
+          var staggers = document.querySelectorAll("[data-stagger]");
+          for (var s = 0; s < staggers.length; s++) {
+            var kids = staggers[s].children;
+            for (var c = 0; c < kids.length; c++) {
+              kids[c].classList.add("reveal");
+              kids[c].style.setProperty("--i", String(Math.min(c, 6)));
+              items.push(kids[c]);
+            }
+          }
+          var plain = document.querySelectorAll(".reveal");
+          for (var p = 0; p < plain.length; p++)
+            if (items.indexOf(plain[p]) === -1) items.push(plain[p]);
+          if (REDUCED || !("IntersectionObserver" in window)) {
+            for (var i = 0; i < items.length; i++) items[i].classList.add("in");
+            return;
+          }
+          var io = new IntersectionObserver(
+            function (entries) {
+              for (var n = 0; n < entries.length; n++) {
+                if (entries[n].isIntersecting) {
+                  entries[n].target.classList.add("in");
+                  io.unobserve(entries[n].target);
+                }
+              }
+            },
+            { rootMargin: "0px 0px -10% 0px", threshold: 0.08 },
+          );
+          for (var j = 0; j < items.length; j++) io.observe(items[j]);
+        })();
+
+        /* --- offline shell --- */
+        if (
+          "serviceWorker" in navigator &&
+          location.protocol.indexOf("http") === 0
+        ) {
+          window.addEventListener("load", function () {
+            navigator.serviceWorker.register("sw.js").catch(function () {});
+          });
+        }
+      })();
+    </script>
+  </body>
 </html>
